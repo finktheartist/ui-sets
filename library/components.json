@@ -1,6 +1,15 @@
 {
  "sets": [
   {
+   "id": "paradise-os-ui",
+   "name": "Paradise OS UI",
+   "url": "https://paradise-os-ui.vercel.app",
+   "repo": "finktheartist/paradise-os-ui",
+   "paper": "#f4f1ea",
+   "made": "Photographed parts on a canvas, springs, real songs",
+   "tagline": "Ordinary controls built out of photographed parts from a 1995 that never quite happened. A music player that is a CD you turn to change the song, a slider that floods a tiled pool, three floating CRT monitors as tabs, and a marble bust that shows what an AI agent is doing."
+  },
+  {
    "id": "zen-sand-ui",
    "name": "Zen Sand UI",
    "url": "https://zen-sand-ui.vercel.app",
@@ -56,6 +65,188 @@
   }
  ],
  "components": [
+  {
+   "id": "paradise-os-ui/cd-dial",
+   "set": "paradise-os-ui",
+   "name": "cd-dial",
+   "title": "CD-ROM jukebox",
+   "kind": "Inputs",
+   "description": "A holographic CD on a marble platter that is a five-track music player. Turn the disc and it clicks from track to track, the laser arm seeks across the grooves and the song changes; click the hub to play or pause.",
+   "docs": "Paradise OS CD-ROM jukebox is a plain script that registers a custom element. Load /paradise-os-ui/cd-dial.js with a script tag (not a module), then use <paradise-cd-dial tracks=\"audio/\"></paradise-cd-dial>. Read el.track (0 to 4) and el.playing; it fires input while it turns, change when it settles and track-change when the track changes. Give it tracks=\"folder/\" holding trk-01.mp3 to trk-05.mp3 for real songs; without that each track is a beat synthesized on the spot. Draws at 268 × 244 pixels on a light page.",
+   "tag": "paradise-cd-dial",
+   "file": "cd-dial/cd-dial.js",
+   "demo": "cd-dial/",
+   "script": "/paradise-os-ui/cd-dial.js",
+   "install": "npx shadcn add finktheartist/paradise-os-ui/cd-dial",
+   "size": {
+    "w": 640,
+    "h": 290,
+    "box": [
+     136,
+     0,
+     367,
+     290
+    ],
+    "bg": "rgb(244, 241, 234)"
+   },
+   "loop": true
+  },
+  {
+   "id": "paradise-os-ui/eq",
+   "set": "paradise-os-ui",
+   "name": "eq",
+   "title": "Equalizer",
+   "kind": "Inputs",
+   "description": "A seven-band equalizer: seven slots in a glazed pink ceramic rack, each filled with pool water and topped with a chrome pearl. Swipe across the slots to sculpt the curve; while music plays the water dances to it and the pearls hold the peaks.",
+   "docs": "Paradise OS Equalizer is a plain script that registers a custom element. Load /paradise-os-ui/eq.js with a script tag (not a module), then use <paradise-eq preset=\"mallsoft\"></paradise-eq>. Read el.getValues() (seven whole numbers from 0 to 100); it fires input while you paint and change when you let go. preset picks a starting curve. Draws at 444 × 236 pixels on a light page.",
+   "tag": "paradise-eq",
+   "file": "eq/eq.js",
+   "demo": "eq/",
+   "script": "/paradise-os-ui/eq.js",
+   "install": "npx shadcn add finktheartist/paradise-os-ui/eq",
+   "size": {
+    "w": 640,
+    "h": 282,
+    "box": [
+     62,
+     0,
+     516,
+     282
+    ],
+    "bg": "rgb(244, 241, 234)"
+   },
+   "loop": true
+  },
+  {
+   "id": "paradise-os-ui/slider",
+   "set": "paradise-os-ui",
+   "name": "slider",
+   "title": "Pool slider",
+   "kind": "Inputs",
+   "description": "A range slider drawn as a pink-tiled pool with a checkerboard floor. The value is how full it is: drag the chrome ball and the water floods after it in real waves; flick it and the water slops; over 85% it overflows.",
+   "docs": "Paradise OS Pool slider is a plain script that registers a custom element. Load /paradise-os-ui/slider.js with a script tag (not a module), then use <paradise-pool-slider value=\"62\"></paradise-pool-slider>. Read el.value (0 to 100); it fires input while it moves and change when it is let go. With a name it is sent with its form. Draws at 560 × 225 pixels on a light page.",
+   "tag": "paradise-pool-slider",
+   "file": "slider/slider.js",
+   "demo": "slider/",
+   "script": "/paradise-os-ui/slider.js",
+   "install": "npx shadcn add finktheartist/paradise-os-ui/slider",
+   "size": {
+    "w": 640,
+    "h": 272,
+    "box": [
+     4,
+     0,
+     632,
+     272
+    ],
+    "bg": "rgb(244, 241, 234)"
+   },
+   "loop": true
+  },
+  {
+   "id": "paradise-os-ui/toggle",
+   "set": "paradise-os-ui",
+   "name": "toggle",
+   "title": "Dream toggle",
+   "kind": "Selection",
+   "description": "A switch in a little 95-era dialog window. On, the track is pool water and the label says DREAM ON; drag the knob and water leaks across before it snaps. Off, every Paradise control on the page drops to grey wireframe reality.",
+   "docs": "Paradise OS Dream toggle is a plain script that registers a custom element. Load /paradise-os-ui/toggle.js with a script tag (not a module), then use <paradise-toggle checked></paradise-toggle>. Read el.checked; it fires change. With a name it is sent with its form when on. mode=\"busy\" or \"locked\" stops it. Draws at 244 × 98 pixels on a light page.",
+   "tag": "paradise-toggle",
+   "file": "toggle/toggle.js",
+   "demo": "toggle/",
+   "script": "/paradise-os-ui/toggle.js",
+   "install": "npx shadcn add finktheartist/paradise-os-ui/toggle",
+   "size": {
+    "w": 640,
+    "h": 144,
+    "box": [
+     162,
+     0,
+     316,
+     144
+    ],
+    "bg": "rgb(244, 241, 234)"
+   },
+   "loop": true
+  },
+  {
+   "id": "paradise-os-ui/button",
+   "set": "paradise-os-ui",
+   "name": "button",
+   "title": "Cascade button",
+   "kind": "Buttons",
+   "description": "A button drawn as a 95-era error dialog. Click it and a few copies of the dialog cascade down and bounce like dealt cards; hold it and a wireframe hypercube unfolds inside, and letting go fires a cascade as big as the charge.",
+   "docs": "Paradise OS Cascade button is a plain script that registers a custom element. Load /paradise-os-ui/button.js with a script tag (not a module), then use <paradise-cascade-button label=\"Still dreaming?\"></paradise-cascade-button>. Listen for action (detail.combo, detail.mega); charge fires while it is held, with detail.charge from 0 to 1. Draws at 248 × 110 pixels on a light page.",
+   "tag": "paradise-cascade-button",
+   "file": "button/button.js",
+   "demo": "button/",
+   "script": "/paradise-os-ui/button.js",
+   "install": "npx shadcn add finktheartist/paradise-os-ui/button",
+   "size": {
+    "w": 640,
+    "h": 156,
+    "box": [
+     160,
+     0,
+     320,
+     156
+    ],
+    "bg": "rgb(244, 241, 234)"
+   },
+   "loop": true
+  },
+  {
+   "id": "paradise-os-ui/tabs",
+   "set": "paradise-os-ui",
+   "name": "tabs",
+   "title": "CRT tabs",
+   "kind": "Navigation",
+   "description": "Three little beige CRT monitors hanging at different heights. Click one and it powers on to its channel (a pool, a sunset, an aquarium) while the others collapse to a dot; double-click to degauss it.",
+   "docs": "Paradise OS CRT tabs is a plain script that registers a custom element. Load /paradise-os-ui/tabs.js with a script tag (not a module), then use <paradise-crt-tabs value=\"1\"></paradise-crt-tabs>. Read el.value (0, 1 or 2); it fires change with detail.channel. select(i) switches from code; degauss() wobbles the picture. Draws at 499 × 266 pixels on a light page.",
+   "tag": "paradise-crt-tabs",
+   "file": "tabs/tabs.js",
+   "demo": "tabs/",
+   "script": "/paradise-os-ui/tabs.js",
+   "install": "npx shadcn add finktheartist/paradise-os-ui/tabs",
+   "size": {
+    "w": 640,
+    "h": 312,
+    "box": [
+     34,
+     0,
+     572,
+     312
+    ],
+    "bg": "rgb(244, 241, 234)"
+   },
+   "loop": true
+  },
+  {
+   "id": "paradise-os-ui/agent-status",
+   "set": "paradise-os-ui",
+   "name": "agent-status",
+   "title": "Statue agent status",
+   "kind": "Status",
+   "description": "A status indicator for an AI agent: a marble bust floating over a checkerboard plinth, drawn in 3D. Each state looks different: thinking splits it into turning slabs, searching scans it with a laser, writing sends glyphs up, error cracks it red, done slams it into a pool of light.",
+   "docs": "Paradise OS Statue agent status is a plain script that registers a custom element. Load /paradise-os-ui/agent-status.js with a script tag (not a module), then use <paradise-statue state=\"thinking\"></paradise-statue>. Set el.state to idle, thinking, searching, tool, writing, error or done; el.progress (0 to 1) draws a ring. pulse() fires one burst. Draws at 240 × 256 pixels on a light page.",
+   "tag": "paradise-statue",
+   "file": "agent-status/agent-status.js",
+   "demo": "agent-status/",
+   "script": "/paradise-os-ui/agent-status.js",
+   "install": "npx shadcn add finktheartist/paradise-os-ui/agent-status",
+   "size": {
+    "w": 640,
+    "h": 302,
+    "box": [
+     129,
+     0,
+     381,
+     302
+    ],
+    "bg": "rgb(244, 241, 234)"
+   },
+   "loop": true
+  },
   {
    "id": "zen-sand-ui/slider",
    "set": "zen-sand-ui",

@@ -1,6 +1,45 @@
 {
   "sets": [
     {
+      "id": "paradise-os-ui",
+      "name": "Paradise OS UI",
+      "tagline": "Ordinary controls built out of photographed parts from a 1995 that never quite happened. A music player that is a CD you turn to change the song, a slider that floods a tiled pool, three floating CRT monitors as tabs, and a marble bust that shows what an AI agent is doing.",
+      "count": 7,
+      "made": "Photographed parts on a canvas, springs, real songs",
+      "url": "https://paradise-os-ui.vercel.app",
+      "repo": "finktheartist/paradise-os-ui",
+      "status": "live",
+      "paper": "#f4f1ea",
+      "demos": [
+        {
+          "name": "CD-ROM jukebox",
+          "path": "cd-dial/",
+          "height": 290
+        },
+        {
+          "name": "Statue agent status",
+          "path": "agent-status/",
+          "height": 302
+        },
+        {
+          "name": "Pool slider",
+          "path": "slider/",
+          "height": [
+            272,
+            179
+          ]
+        },
+        {
+          "name": "CRT tabs",
+          "path": "tabs/",
+          "height": [
+            312,
+            221
+          ]
+        }
+      ]
+    },
+    {
       "id": "zen-sand-ui",
       "name": "Zen Sand UI",
       "tagline": "Ordinary controls made of simulated sand that moves like sand. A slider that is a rake, a toggle stone that uncovers a symbol it was hiding, a signature pad you write in with a stick, and an AI thinking state that rakes a different line for each thing the agent does.",

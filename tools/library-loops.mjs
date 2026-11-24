@@ -37,6 +37,26 @@ async function feed(p, js, ms) { // drive a progress control from 0 to 1 over ms
 
 // what each control's loop does, after a short beat at rest
 const PLAY = {
+  // Paradise OS UI: canvas controls; points are taken from each control's own parts
+  'paradise-os-ui/cd-dial': async (p) => { // click the hub, then turn the disc a track at a time
+    const b = await p.locator('paradise-cd-dial .stage').boundingBox(), cx = b.x + 124, cy = b.y + 126;
+    await p.mouse.move(cx, cy, { steps: 10 }); await p.mouse.down(); await wait(p, 90); await p.mouse.up(); await wait(p, 1200);
+    let a = Math.PI * 0.75; await p.mouse.move(cx + 62 * Math.cos(a), cy + 62 * Math.sin(a), { steps: 10 }); await p.mouse.down();
+    for (let k = 0; k < 3; k++) { for (let i = 0; i < 20; i++) { a += (Math.PI * 0.36) / 20; await p.mouse.move(cx + 62 * Math.cos(a), cy + 62 * Math.sin(a)); await wait(p, 22); } await wait(p, 650); }
+    await p.mouse.up(); await wait(p, 1200);
+  },
+  'paradise-os-ui/eq': async (p) => { // paint a smile across the seven slots
+    const b = await p.locator('paradise-eq .deck').boundingBox(), v = [0.8, 0.6, 0.42, 0.32, 0.42, 0.6, 0.8], X = [0.122, 0.248, 0.375, 0.501, 0.627, 0.753, 0.880];
+    const pt = (i) => [b.x - 24 + 34 + X[i] * 424, b.y - 22 + 30 + (0.16 + (1 - v[i]) * 0.67) * 214];
+    await p.mouse.move(...pt(0), { steps: 8 }); await p.mouse.down();
+    for (let i = 1; i < 7; i++) { const [x0, y0] = pt(i - 1), [x1, y1] = pt(i); for (let k = 1; k <= 10; k++) { await p.mouse.move(x0 + (x1 - x0) * k / 10, y0 + (y1 - y0) * k / 10); await wait(p, 20); } }
+    await p.mouse.up(); await wait(p, 1600);
+  },
+  'paradise-os-ui/slider': async (p) => { await drag(p, 'paradise-pool-slider .track', 0.6, 0.27, 1300); await wait(p, 700); await drag(p, 'paradise-pool-slider .track', 0.27, 0.8, 1400); await wait(p, 1400); },
+  'paradise-os-ui/toggle': async (p) => { await click(p, 'paradise-toggle .wrap'); await wait(p, 1700); await click(p, 'paradise-toggle .wrap'); await wait(p, 1700); },
+  'paradise-os-ui/button': async (p) => { await click(p, 'paradise-cascade-button button'); await wait(p, 1500); await press(p, 'paradise-cascade-button button', 1300); await wait(p, 2200); },
+  'paradise-os-ui/tabs': async (p) => { await click(p, 'paradise-crt-tabs .rig', 2); await wait(p, 1800); await click(p, 'paradise-crt-tabs .rig', 0); await wait(p, 1800); },
+  'paradise-os-ui/agent-status': async (p) => { for (const s of ['searching', 'writing', 'done']) { await call(p, (st) => { document.getElementById('el').state = st; }, s); await wait(p, 1700); } },
   'zen-sand-ui/slider': async (p) => { await drag(p, 'sand-slider', 0.42, 0.88, 1300); await wait(p, 700); await drag(p, 'sand-slider', 0.88, 0.3, 1100); await wait(p, 900); },
   'zen-sand-ui/toggle': async (p) => { await click(p, 'sand-toggle'); await wait(p, 2200); await click(p, 'sand-toggle'); await wait(p, 2000); },
   'zen-sand-ui/signature': async (p) => { // a loopy signature, written with the mouse
