@@ -1,6 +1,51 @@
 {
   "sets": [
     {
+      "id": "fruit-studio-ui",
+      "name": "Fruit Studio UI",
+      "tagline": "Four ordinary controls built from macro-photographed fruit resting on matte alabaster porcelain. A switch you cleave to flip, five strawberries in a recessed stepper rail, a Black Mission Fig confirm pedestal you hold until it bursts, and a 3×2 six-fruit swatch matrix.",
+      "count": 4,
+      "made": "Photographed fruit, WebGL2 viscous nectar, swipe physics",
+      "url": "https://fruit-studio-ui.vercel.app",
+      "repo": "finktheartist/fruit-studio-ui",
+      "status": "live",
+      "paper": "#f1eae0",
+      "demos": [
+        {
+          "name": "Chop toggle",
+          "path": "toggle/",
+          "height": [
+            360,
+            220
+          ]
+        },
+        {
+          "name": "Berry stepper",
+          "path": "stepper/",
+          "height": [
+            360,
+            220
+          ]
+        },
+        {
+          "name": "Burst pedestal",
+          "path": "button/",
+          "height": [
+            360,
+            220
+          ]
+        },
+        {
+          "name": "Swatch matrix",
+          "path": "matrix/",
+          "height": [
+            360,
+            220
+          ]
+        }
+      ]
+    },
+    {
       "id": "paradise-os-ui",
       "name": "Paradise OS UI",
       "tagline": "Ordinary controls built out of photographed parts from a 1995 that never quite happened. A music player that is a CD you turn to change the song, a slider that floods a tiled pool, three floating CRT monitors as tabs, and a marble bust that shows what an AI agent is doing.",

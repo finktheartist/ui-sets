@@ -37,6 +37,37 @@ async function feed(p, js, ms) { // drive a progress control from 0 to 1 over ms
 
 // what each control's loop does, after a short beat at rest
 const PLAY = {
+  // Fruit Studio UI: swipe-driven porcelain fruit controls
+  'fruit-studio-ui/toggle': async (p) => {
+    const [, , b] = await center(p, 'fruit-toggle');
+    const slash = async (x0, y0, x1, y1, ms = 240) => {
+      await p.mouse.move(b.x + b.width * x0, b.y + b.height * y0, { steps: 6 }); await p.mouse.down();
+      const s = 12; for (let i = 1; i <= s; i++) { await p.mouse.move(b.x + b.width * (x0 + (x1 - x0) * i / s), b.y + b.height * (y0 + (y1 - y0) * i / s)); await wait(p, ms / s); }
+      await p.mouse.up();
+    };
+    await slash(0.28, 0.22, 0.50, 0.78); await wait(p, 1100);
+    await slash(0.58, 0.78, 0.62, 0.16); await wait(p, 1500);
+  },
+  'fruit-studio-ui/stepper': async (p) => {
+    const [, , b] = await center(p, 'fruit-stepper');
+    await p.mouse.move(b.x + b.width * 0.14, b.y + b.height * 0.56, { steps: 6 }); await p.mouse.down();
+    for (let i = 1; i <= 18; i++) { const u = i / 18; await p.mouse.move(b.x + b.width * (0.14 + u * 0.74), b.y + b.height * (0.56 - Math.sin(u * Math.PI * 2) * 0.08)); await wait(p, 24); }
+    await p.mouse.up(); await wait(p, 1600);
+  },
+  'fruit-studio-ui/button': async (p) => {
+    const [cx, cy] = await center(p, 'fruit-button');
+    await p.mouse.move(cx, cy, { steps: 8 }); await p.mouse.down(); await wait(p, 1150); await p.mouse.up(); await wait(p, 1600);
+  },
+  'fruit-studio-ui/matrix': async (p) => {
+    const [, , b] = await center(p, 'fruit-matrix');
+    const pts = [[0.22, 0.70], [0.34, 0.36], [0.50, 0.66], [0.52, 0.36], [0.72, 0.40]];
+    await p.mouse.move(b.x + b.width * pts[0][0], b.y + b.height * pts[0][1], { steps: 6 }); await p.mouse.down();
+    for (let j = 1; j < pts.length; j++) {
+      const [x0, y0] = pts[j - 1], [x1, y1] = pts[j];
+      for (let i = 1; i <= 8; i++) { await p.mouse.move(b.x + b.width * (x0 + (x1 - x0) * i / 8), b.y + b.height * (y0 + (y1 - y0) * i / 8)); await wait(p, 22); }
+    }
+    await p.mouse.up(); await wait(p, 1600);
+  },
   // Paradise OS UI: canvas controls; points are taken from each control's own parts
   'paradise-os-ui/cd-dial': async (p) => { // click the hub, then turn the disc a track at a time
     const b = await p.locator('paradise-cd-dial .stage').boundingBox(), cx = b.x + 124, cy = b.y + 126;

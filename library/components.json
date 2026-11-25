@@ -1,6 +1,15 @@
 {
  "sets": [
   {
+   "id": "fruit-studio-ui",
+   "name": "Fruit Studio UI",
+   "url": "https://fruit-studio-ui.vercel.app",
+   "repo": "finktheartist/fruit-studio-ui",
+   "paper": "#f1eae0",
+   "made": "Photographed fruit, WebGL2 viscous nectar, swipe physics",
+   "tagline": "Four ordinary controls built from macro-photographed fruit resting on matte alabaster porcelain. A switch you cleave to flip, five strawberries in a recessed stepper rail, a Black Mission Fig confirm pedestal you hold until it bursts, and a 3×2 six-fruit swatch matrix."
+  },
+  {
    "id": "paradise-os-ui",
    "name": "Paradise OS UI",
    "url": "https://paradise-os-ui.vercel.app",
@@ -65,6 +74,110 @@
   }
  ],
  "components": [
+  {
+   "id": "fruit-studio-ui/toggle",
+   "set": "fruit-studio-ui",
+   "name": "toggle",
+   "title": "Chop toggle",
+   "kind": "Selection",
+   "description": "A binary switch whose thumb is a macro-photographed fruit resting in a matte alabaster track. Swipe through it to cleave the fruit in 3D, splash viscous nectar across the ceramic, and flip the switch; swipe upward to launch the halves into mid-air for continuous multi-piece combos.",
+   "docs": "Fruit Studio Chop toggle is a plain script that registers a custom element. Load /fruit-studio-ui/toggle.js with a script tag (not a module), then use <fruit-toggle label=\"Ambient mode\"></fruit-toggle>. Read el.checked and listen for change. Works in forms with a name.",
+   "tag": "fruit-toggle",
+   "file": "toggle/toggle.js",
+   "demo": "toggle/",
+   "script": "/fruit-studio-ui/toggle.js",
+   "install": "npx shadcn add finktheartist/fruit-studio-ui/toggle",
+   "size": {
+    "w": 640,
+    "h": 360,
+    "box": [
+     0,
+     0,
+     640,
+     360
+    ],
+    "bg": "rgb(241, 234, 224)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fruit-studio-ui/stepper",
+   "set": "fruit-studio-ui",
+   "name": "stepper",
+   "title": "Berry stepper",
+   "kind": "Inputs",
+   "description": "A five-step segmented stepper rail holding five macro-photographed strawberries. Sweep across one to five berries in a single stroke to cleave them, reveal their glossy ruby hearts and splash crimson nectar across the porcelain; swipe upward to launch caps into mid-air combos.",
+   "docs": "Fruit Studio Berry stepper is a plain script that registers a custom element. Load /fruit-studio-ui/stepper.js with a script tag (not a module), then use <fruit-stepper value=\"0\" label=\"Intensity\"></fruit-stepper>. Read el.value (0–5); it fires input while sweeping and change when the stroke ends. Works in forms with a name.",
+   "tag": "fruit-stepper",
+   "file": "stepper/stepper.js",
+   "demo": "stepper/",
+   "script": "/fruit-studio-ui/stepper.js",
+   "install": "npx shadcn add finktheartist/fruit-studio-ui/stepper",
+   "size": {
+    "w": 640,
+    "h": 360,
+    "box": [
+     0,
+     0,
+     640,
+     360
+    ],
+    "bg": "rgb(241, 234, 224)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fruit-studio-ui/button",
+   "set": "fruit-studio-ui",
+   "name": "button",
+   "title": "Burst pedestal",
+   "kind": "Buttons",
+   "description": "A press-to-confirm pedestal cradling a macro-photographed Black Mission Fig. Hold for 0.66 seconds to compress the fig and fill its 360° wine-plum rim until it erupts in a radial hydraulic burst and lights a checkmark; or slash upward through the fig for mid-air combos.",
+   "docs": "Fruit Studio Burst pedestal is a plain script that registers a custom element. Load /fruit-studio-ui/button.js with a script tag (not a module), then use <fruit-button label=\"Confirm publish\"></fruit-button>. Listen for confirm (and reset). el.confirmed reflects the state; el.burst() and el.reset() drive it from code.",
+   "tag": "fruit-button",
+   "file": "button/button.js",
+   "demo": "button/",
+   "script": "/fruit-studio-ui/button.js",
+   "install": "npx shadcn add finktheartist/fruit-studio-ui/button",
+   "size": {
+    "w": 640,
+    "h": 360,
+    "box": [
+     0,
+     0,
+     640,
+     360
+    ],
+    "bg": "rgb(241, 234, 224)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fruit-studio-ui/matrix",
+   "set": "fruit-studio-ui",
+   "name": "matrix",
+   "title": "Swatch matrix",
+   "kind": "Selection",
+   "description": "A 3×2 multi-select palette cradling all six photographed studio fruits (Blood Orange, Yuzu, Kiwi, Strawberry, Fig, Watermelon). Sweep through any combination in one continuous stroke to mix translucent nectar pigments on the GPU, tap any cleaved well to deselect it, or swipe upward for multi-color mid-air combos.",
+   "docs": "Fruit Studio Swatch matrix is a plain script that registers a custom element. Load /fruit-studio-ui/matrix.js with a script tag (not a module), then use <fruit-matrix name=\"flavors\"></fruit-matrix>. Read el.selected (array of fruit keys) or el.value (comma-separated); listen for change. Works in forms with a name.",
+   "tag": "fruit-matrix",
+   "file": "matrix/matrix.js",
+   "demo": "matrix/",
+   "script": "/fruit-studio-ui/matrix.js",
+   "install": "npx shadcn add finktheartist/fruit-studio-ui/matrix",
+   "size": {
+    "w": 640,
+    "h": 360,
+    "box": [
+     0,
+     0,
+     640,
+     360
+    ],
+    "bg": "rgb(241, 234, 224)"
+   },
+   "loop": true
+  },
   {
    "id": "paradise-os-ui/cd-dial",
    "set": "paradise-os-ui",

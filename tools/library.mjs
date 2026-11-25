@@ -8,14 +8,14 @@ const KIND = {
   // what a control is for, which is how the library is filtered
   Buttons: ['button', 'launch', 'hoard', 'raven', 'plunger', 'drain', 'bumper'],
   Inputs: ['input', 'slider', 'dial', 'keep', 'stepper', 'signature', 'cd-dial', 'eq'],
-  Selection: ['toggle', 'checkbox', 'radio', 'rating', 'lock', 'mode', 'checklist', 'targets'],
+  Selection: ['toggle', 'checkbox', 'radio', 'rating', 'lock', 'mode', 'checklist', 'targets', 'matrix'],
   Navigation: ['tabs'],
   Loading: ['progress', 'loading', 'round', 'sigil'],
   Feedback: ['toast', 'tooltip', 'alert'],
   Status: ['agent', 'sage', 'thinking', 'agent-status'],
 };
 const kindOf = (name) => Object.keys(KIND).find((k) => KIND[k].includes(name)) || 'Other';
-const PREFIX = { 'sakuga-vfx': 'Sakuga ', 'rubber-hose-ui': 'Rubber Hose ', 'cockpit-ui': 'Cockpit UI ', 'pinball-ui': 'Pinball UI ', 'zen-sand-ui': 'Zen Sand ', 'paradise-os-ui': 'Paradise OS ' };
+const PREFIX = { 'sakuga-vfx': 'Sakuga ', 'rubber-hose-ui': 'Rubber Hose ', 'cockpit-ui': 'Cockpit UI ', 'pinball-ui': 'Pinball UI ', 'zen-sand-ui': 'Zen Sand ', 'paradise-os-ui': 'Paradise OS ', 'fruit-studio-ui': 'Fruit Studio ' };
 
 const sets = JSON.parse(readFileSync('sets.json', 'utf8')).sets.filter((s) => s.status === 'live');
 const sizes = existsSync('library/sizes.json') ? JSON.parse(readFileSync('library/sizes.json', 'utf8')) : {};
