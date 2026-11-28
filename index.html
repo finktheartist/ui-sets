@@ -51,6 +51,8 @@
   .open { position: absolute; right: 10px; top: 10px; z-index: 3; display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 11px; border: 0; border-radius: 999px; background: rgb(0 0 0 / .62); color: #fff; font-size: 12px; font-weight: 600; opacity: 0; transform: translateY(-4px); transition: opacity .18s, transform .18s; }
   .card:hover .open, .card:focus-within .open { opacity: 1; transform: none; }
   .empty { padding: 60px 0; text-align: center; color: var(--mute); }
+  .foot { margin: 40px 0 0; color: var(--mute); font-size: 13.5px; max-width: 640px; }
+  .foot a { color: var(--text); border-bottom: 1px solid var(--line); } .foot a:hover { border-color: var(--text); }
 
   /* control page */
   .doc { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 44px; max-width: 1240px; margin: 0 auto; padding: 28px max(16px, env(safe-area-inset-left)) 96px; }
@@ -126,6 +128,7 @@
   </div>
   <div class="grid" id="grid" aria-live="polite"></div>
   <p class="empty" id="empty" hidden>Nothing matches. <button class="btn" id="clear" type="button">Clear filters</button></p>
+  <p class="foot">Made by Justin Finkelman, <a href="https://x.com/crtvTeknologist" target="_blank" rel="noopener">@crtvTeknologist</a> on X and <a href="https://www.instagram.com/finktheartist/" target="_blank" rel="noopener">@finktheartist</a> on Instagram.</p>
 </div>
 
 <div id="doc" class="doc" hidden>

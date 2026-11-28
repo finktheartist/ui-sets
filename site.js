@@ -14,7 +14,7 @@
   // the library is the home page, so its link is the root with the grid's hash
   bar.innerHTML = `
     <a class="brand" href="${root}${local}#/" aria-label="finktheartist's UI Library, home"><i aria-hidden="true"><b style="background:#000;outline:1px solid #555"></b><b style="background:#ecd7ac"></b><b style="background:#fff"></b><b style="background:#efe6d2"></b></i><span class="who" style="color:inherit;font-weight:650">finktheartist's</span> <span>UI Library</span></a>
-    <nav aria-label="Site"><a href="${root}${local}#/" id="nav-lib"${here('library')}>Library</a><a href="${root}sets/${local}" id="nav-sets"${here('sets')}>Sets</a><a class="ext" href="https://github.com/finktheartist" target="_blank" rel="noopener">GitHub</a></nav>
+    <nav aria-label="Site"><a href="${root}${local}#/" id="nav-lib"${here('library')}>Library</a><a href="${root}sets/${local}" id="nav-sets"${here('sets')}>Sets</a><a class="ext" href="https://github.com/finktheartist" target="_blank" rel="noopener">GitHub</a><a class="ext" href="https://x.com/crtvTeknologist" target="_blank" rel="noopener">X</a><a class="ext" href="https://www.instagram.com/finktheartist/" target="_blank" rel="noopener">Instagram</a></nav>
     <div class="end">
       <button class="icon" id="motion" type="button"></button>
       <button class="icon" id="theme" type="button" aria-label="Switch light and dark" title="Switch light and dark">${ICON.moon}</button>
