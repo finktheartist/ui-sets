@@ -1,6 +1,15 @@
 {
  "sets": [
   {
+   "id": "aura-clash-ui",
+   "name": "Aura Clash UI",
+   "url": "https://aura-clash-ui.vercel.app",
+   "repo": "finktheartist/aura-clash-ui",
+   "paper": "#f6f1e7",
+   "made": "WebGL2 effects, hand-timed impact frames and sampled sound",
+   "tagline": "Hold a button to charge a finishing blow, drag a slider to break a beam clash, or drop a file into an alchemy circle. Twelve controls borrow their timing from anime fighting games."
+  },
+  {
    "id": "fruit-studio-ui",
    "name": "Fruit Studio UI",
    "url": "https://fruit-studio-ui.vercel.app",
@@ -74,6 +83,330 @@
   }
  ],
  "components": [
+  {
+   "id": "aura-clash-ui/button",
+   "set": "aura-clash-ui",
+   "name": "button",
+   "title": "Button",
+   "kind": "Buttons",
+   "description": "A button that hits like a finishing blow. Hold it and pressure rings close in and it crackles; let go and the frame goes black and white for two frames, a ki flare blows out behind it, debris cubes fly and ドゴォン! lands. Defines <aura-button>. One ES module, no dependencies.",
+   "docs": "Load /aura-clash-ui/button/button.js with <script type=\"module\">, then use <aura-button label=\"Unleash\"></aura-button>. Add the \"sounds\" item for sampled sound effects.",
+   "tag": "aura-button",
+   "file": "button/button.js",
+   "demo": "button/",
+   "script": "/aura-clash-ui/button/button.js",
+   "scriptType": "module",
+   "install": "npx shadcn add finktheartist/aura-clash-ui/button",
+   "size": {
+    "w": 640,
+    "h": 392,
+    "box": [
+     0,
+     0,
+     640,
+     392
+    ],
+    "bg": "rgb(246, 241, 231)"
+   },
+   "loop": true
+  },
+  {
+   "id": "aura-clash-ui/slider",
+   "set": "aura-clash-ui",
+   "name": "slider",
+   "title": "Slider",
+   "kind": "Inputs",
+   "description": "A range slider drawn as two energy beams pushing against each other. At 50 they deadlock; drag either way and one side overpowers the other until, at 0 or 100, the losing beam breaks. Defines <aura-slider>. One ES module, no dependencies.",
+   "docs": "Load /aura-clash-ui/slider/slider.js with <script type=\"module\">, then use <aura-slider value=\"50\" label=\"Balance\"></aura-slider>. Add the \"sounds\" item for sampled sound effects.",
+   "tag": "aura-slider",
+   "file": "slider/slider.js",
+   "demo": "slider/",
+   "script": "/aura-clash-ui/slider/slider.js",
+   "scriptType": "module",
+   "install": "npx shadcn add finktheartist/aura-clash-ui/slider",
+   "size": {
+    "w": 640,
+    "h": 392,
+    "box": [
+     0,
+     0,
+     640,
+     392
+    ],
+    "bg": "rgb(246, 241, 231)"
+   },
+   "loop": true
+  },
+  {
+   "id": "aura-clash-ui/meter",
+   "set": "aura-clash-ui",
+   "name": "meter",
+   "title": "Progress",
+   "kind": "Loading",
+   "description": "A progress bar that powers up in three levels. Each third it crosses flares up: LV.1, LV.2 with ground cracks and ribbons, LV.3 MAX with a full overdrive aura, a lightning storm and shockwaves. Defines <aura-meter>. One ES module, no dependencies.",
+   "docs": "Load /aura-clash-ui/meter/meter.js with <script type=\"module\">, then use <aura-meter value=\"0\" label=\"Upload\"></aura-meter>. Add the \"sounds\" item for sampled sound effects.",
+   "tag": "aura-meter",
+   "file": "meter/meter.js",
+   "demo": "meter/",
+   "script": "/aura-clash-ui/meter/meter.js",
+   "scriptType": "module",
+   "install": "npx shadcn add finktheartist/aura-clash-ui/meter",
+   "size": {
+    "w": 640,
+    "h": 392,
+    "box": [
+     0,
+     0,
+     640,
+     392
+    ],
+    "bg": "rgb(246, 241, 231)"
+   },
+   "loop": true
+  },
+  {
+   "id": "aura-clash-ui/checkbox",
+   "set": "aura-clash-ui",
+   "name": "checkbox",
+   "title": "Checkboxes",
+   "kind": "Selection",
+   "description": "A list of three checkboxes that fight back. The first check is a perfect parry, the second shatters a hexagonal guard into crystal shards, and the third clears the chain with an ALL CLEAR banner. Defines <aura-checkbox>. One ES module, no dependencies.",
+   "docs": "Load /aura-clash-ui/checkbox/checkbox.js with <script type=\"module\">, then use <aura-checkbox items=\"Lint|Test|Ship\"></aura-checkbox>. Add the \"sounds\" item for sampled sound effects.",
+   "tag": "aura-checkbox",
+   "file": "checkbox/checkbox.js",
+   "demo": "checkbox/",
+   "script": "/aura-clash-ui/checkbox/checkbox.js",
+   "scriptType": "module",
+   "install": "npx shadcn add finktheartist/aura-clash-ui/checkbox",
+   "size": {
+    "w": 640,
+    "h": 449,
+    "box": [
+     0,
+     0,
+     640,
+     449
+    ],
+    "bg": "rgb(246, 241, 231)"
+   },
+   "loop": true
+  },
+  {
+   "id": "aura-clash-ui/toggle",
+   "set": "aura-clash-ui",
+   "name": "toggle",
+   "title": "Toggle",
+   "kind": "Selection",
+   "description": "A switch that flash-steps. Turning it on leaves five afterimages and speed blades behind the knob, then a sonic boom, then it locks into overdrive with a ring orbiting it. Turning it off snuffs it out in smoke. Defines <aura-toggle>. One ES module, no dependencies.",
+   "docs": "Load /aura-clash-ui/toggle/toggle.js with <script type=\"module\">, then use <aura-toggle label=\"Turbo\"></aura-toggle>. Add the \"sounds\" item for sampled sound effects.",
+   "tag": "aura-toggle",
+   "file": "toggle/toggle.js",
+   "demo": "toggle/",
+   "script": "/aura-clash-ui/toggle/toggle.js",
+   "scriptType": "module",
+   "install": "npx shadcn add finktheartist/aura-clash-ui/toggle",
+   "size": {
+    "w": 640,
+    "h": 392,
+    "box": [
+     0,
+     0,
+     640,
+     392
+    ],
+    "bg": "rgb(246, 241, 231)"
+   },
+   "loop": true
+  },
+  {
+   "id": "aura-clash-ui/tabs",
+   "set": "aura-clash-ui",
+   "name": "tabs",
+   "title": "Tabs",
+   "kind": "Navigation",
+   "description": "Three tabs where switching throws a curved energy slash from the old tab to the new one, and the tab you land on burns with a stance-coloured aura: flame, volt or void. Defines <aura-tabs>. One ES module, no dependencies.",
+   "docs": "Load /aura-clash-ui/tabs/tabs.js with <script type=\"module\">, then use <aura-tabs tabs=\"Overview|Specs|Reviews\" panels=\"First panel text|Second|Third\"></aura-tabs>. Add the \"sounds\" item for sampled sound effects.",
+   "tag": "aura-tabs",
+   "file": "tabs/tabs.js",
+   "demo": "tabs/",
+   "script": "/aura-clash-ui/tabs/tabs.js",
+   "scriptType": "module",
+   "install": "npx shadcn add finktheartist/aura-clash-ui/tabs",
+   "size": {
+    "w": 640,
+    "h": 392,
+    "box": [
+     0,
+     0,
+     640,
+     392
+    ],
+    "bg": "rgb(246, 241, 231)"
+   },
+   "loop": true
+  },
+  {
+   "id": "aura-clash-ui/input",
+   "set": "aura-clash-ui",
+   "name": "input",
+   "title": "Text input",
+   "kind": "Inputs",
+   "description": "A text field that charges up while you type. Focus lights a golden ki aura and lifts pebbles around it, every key throws sparks from the caret and counts a combo, and Enter lands a finisher. Defines <aura-input>. One ES module, no dependencies.",
+   "docs": "Load /aura-clash-ui/input/input.js with <script type=\"module\">, then use <aura-input placeholder=\"Type a command\" label=\"Command\"></aura-input>. Add the \"sounds\" item for sampled sound effects.",
+   "tag": "aura-input",
+   "file": "input/input.js",
+   "demo": "input/",
+   "script": "/aura-clash-ui/input/input.js",
+   "scriptType": "module",
+   "install": "npx shadcn add finktheartist/aura-clash-ui/input",
+   "size": {
+    "w": 640,
+    "h": 392,
+    "box": [
+     0,
+     0,
+     640,
+     392
+    ],
+    "bg": "rgb(246, 241, 231)"
+   },
+   "loop": true
+  },
+  {
+   "id": "aura-clash-ui/radio",
+   "set": "aura-clash-ui",
+   "name": "radio",
+   "title": "Radio group",
+   "kind": "Selection",
+   "description": "Three options, Flame, Volt and Gale. Picking one fires twin homing ki bolts that spiral into its dot and burst into a hit-spark dome in that element's colour. Defines <aura-radio>. One ES module, no dependencies.",
+   "docs": "Load /aura-clash-ui/radio/radio.js with <script type=\"module\">, then use <aura-radio value=\"Volt\"></aura-radio>. Add the \"sounds\" item for sampled sound effects.",
+   "tag": "aura-radio",
+   "file": "radio/radio.js",
+   "demo": "radio/",
+   "script": "/aura-clash-ui/radio/radio.js",
+   "scriptType": "module",
+   "install": "npx shadcn add finktheartist/aura-clash-ui/radio",
+   "size": {
+    "w": 640,
+    "h": 392,
+    "box": [
+     0,
+     0,
+     640,
+     392
+    ],
+    "bg": "rgb(246, 241, 231)"
+   },
+   "loop": true
+  },
+  {
+   "id": "aura-clash-ui/hold",
+   "set": "aura-clash-ui",
+   "name": "hold",
+   "title": "Hold to confirm",
+   "kind": "Buttons",
+   "description": "A button you hold to confirm something you cannot undo. A violet vortex and a rune seal draw themselves as you hold, gravity implodes toward the middle, and at 100% it detonates into a crater with DONE / 完了!. Let go early and it drains away. Defines <aura-hold>. One ES module, no dependencies.",
+   "docs": "Load /aura-clash-ui/hold/hold.js with <script type=\"module\">, then use <aura-hold label=\"Hold to delete\"></aura-hold>. Add the \"sounds\" item for sampled sound effects.",
+   "tag": "aura-hold",
+   "file": "hold/hold.js",
+   "demo": "hold/",
+   "script": "/aura-clash-ui/hold/hold.js",
+   "scriptType": "module",
+   "install": "npx shadcn add finktheartist/aura-clash-ui/hold",
+   "size": {
+    "w": 640,
+    "h": 465,
+    "box": [
+     0,
+     0,
+     640,
+     465
+    ],
+    "bg": "rgb(246, 241, 231)"
+   },
+   "loop": true
+  },
+  {
+   "id": "aura-clash-ui/toast",
+   "set": "aura-clash-ui",
+   "name": "toast",
+   "title": "Notification",
+   "kind": "Feedback",
+   "description": "A notification that interrupts like a super move: the area dims, a slanted eye-glint cut-in strip slams across, and the message lands with a live fire border. Closing it slices it cleanly in half. Defines <aura-toast>. One ES module, no dependencies.",
+   "docs": "Load /aura-clash-ui/toast/toast.js with <script type=\"module\">, then use <aura-toast heading=\"Saved\"></aura-toast>. Add the \"sounds\" item for sampled sound effects.",
+   "tag": "aura-toast",
+   "file": "toast/toast.js",
+   "demo": "toast/",
+   "script": "/aura-clash-ui/toast/toast.js",
+   "scriptType": "module",
+   "install": "npx shadcn add finktheartist/aura-clash-ui/toast",
+   "size": {
+    "w": 640,
+    "h": 453,
+    "box": [
+     0,
+     0,
+     640,
+     453
+    ],
+    "bg": "rgb(246, 241, 231)"
+   },
+   "loop": true
+  },
+  {
+   "id": "aura-clash-ui/dropzone",
+   "set": "aura-clash-ui",
+   "name": "dropzone",
+   "title": "File dropzone",
+   "kind": "Inputs",
+   "description": "A drop target that forges whatever you drop. Drag a file over it and pentagon glyphs light up around it in ink flames; drop it and five lasers lock on, an energy pillar fires, and the file comes back as a verified crystal. Defines <aura-dropzone>. One ES module, no dependencies.",
+   "docs": "Load /aura-clash-ui/dropzone/dropzone.js with <script type=\"module\">, then use <aura-dropzone label=\"Drop your build\" accept=\".zip\"></aura-dropzone>. Add the \"sounds\" item for sampled sound effects.",
+   "tag": "aura-dropzone",
+   "file": "dropzone/dropzone.js",
+   "demo": "dropzone/",
+   "script": "/aura-clash-ui/dropzone/dropzone.js",
+   "scriptType": "module",
+   "install": "npx shadcn add finktheartist/aura-clash-ui/dropzone",
+   "size": {
+    "w": 640,
+    "h": 453,
+    "box": [
+     0,
+     0,
+     640,
+     453
+    ],
+    "bg": "rgb(246, 241, 231)"
+   },
+   "loop": true
+  },
+  {
+   "id": "aura-clash-ui/copy",
+   "set": "aura-clash-ui",
+   "name": "copy",
+   "title": "Copy button",
+   "kind": "Buttons",
+   "description": "A code line with a copy button. Hover the button and lightning grounds into a ring under the bar; click and a Z-shaped lightning cleave cuts across it, the text goes to the clipboard and the button glows COPIED. Defines <aura-copy>. One ES module, no dependencies.",
+   "docs": "Load /aura-clash-ui/copy/copy.js with <script type=\"module\">, then use <aura-copy text=\"gh repo clone finktheartist/aura-clash-ui\"></aura-copy>. Add the \"sounds\" item for sampled sound effects.",
+   "tag": "aura-copy",
+   "file": "copy/copy.js",
+   "demo": "copy/",
+   "script": "/aura-clash-ui/copy/copy.js",
+   "scriptType": "module",
+   "install": "npx shadcn add finktheartist/aura-clash-ui/copy",
+   "size": {
+    "w": 640,
+    "h": 392,
+    "box": [
+     0,
+     0,
+     640,
+     392
+    ],
+    "bg": "rgb(246, 241, 231)"
+   },
+   "loop": true
+  },
   {
    "id": "fruit-studio-ui/toggle",
    "set": "fruit-studio-ui",

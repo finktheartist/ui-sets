@@ -1,6 +1,23 @@
 {
   "sets": [
     {
+      "id": "aura-clash-ui",
+      "name": "Aura Clash UI",
+      "tagline": "Hold a button to charge a finishing blow, drag a slider to break a beam clash, or drop a file into an alchemy circle. Twelve controls borrow their timing from anime fighting games.",
+      "count": 12,
+      "made": "WebGL2 effects, hand-timed impact frames and sampled sound",
+      "url": "https://aura-clash-ui.vercel.app",
+      "repo": "finktheartist/aura-clash-ui",
+      "status": "live",
+      "paper": "#f6f1e7",
+      "demos": [
+        { "name": "Finishing blow", "path": "button/", "height": 392 },
+        { "name": "Beam clash", "path": "slider/", "height": 392 },
+        { "name": "Super meter", "path": "meter/", "height": 392 },
+        { "name": "Alchemy dropzone", "path": "dropzone/", "height": [453, 501] }
+      ]
+    },
+    {
       "id": "fruit-studio-ui",
       "name": "Fruit Studio UI",
       "tagline": "Four ordinary controls built from macro-photographed fruit resting on matte alabaster porcelain. A switch you cleave to flip, five strawberries in a recessed stepper rail, a Black Mission Fig confirm pedestal you hold until it bursts, and a 3×2 six-fruit swatch matrix.",

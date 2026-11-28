@@ -39,6 +39,10 @@ for (const c of data.components) {
     return [x, y, w, h].map(Math.round);
   }, [c.tag, h]);
   const png = `library/thumbs/${c.set}--${c.name}.png`;
+  if (c.id === 'aura-clash-ui/toast') {
+    await page.locator('aura-toast').evaluate((toast) => toast.arrive('Changes saved.'));
+    await page.waitForTimeout(1000);
+  }
   await page.screenshot({ path: png, clip: { x: box[0], y: box[1], width: box[2], height: box[3] } });
   execFileSync('magick', [png, '-resize', '900x900>', '-quality', '82', png.replace('.png', '.webp')]);
   execFileSync('rm', [png]);

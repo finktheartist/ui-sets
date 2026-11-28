@@ -246,13 +246,14 @@ function hl(code) {
 function usage(c) {
   const m = c.docs.match(/<([a-z]+(?:-[a-z]+)+)[^>]*>(?:[^<]*<\/\1>)?/);
   const el = m ? m[0] : `<${c.tag}></${c.tag}>`;
-  return `<script src="${c.script}"><\/script>\n\n${el.includes('</') ? el : `${el}</${m ? m[1] : c.tag}>`}`;
+  const type = c.scriptType === 'module' ? ' type="module"' : '';
+  return `<script${type} src="${c.script}"><\/script>\n\n${el.includes('</') ? el : `${el}</${m ? m[1] : c.tag}>`}`;
 }
 function prompt(c) {
   const s = SETS[c.set];
   return [`Add the ${c.title} control from ${s.name} to my app. It is a single JavaScript file with no dependencies that defines a <${c.tag}> element.`,
     `1. Get the file from ${s.url.replace(/\/?$/, '/')}${c.file} and save it in my site's public files at ${c.script.replace(/^\//, '')}, so it is served at ${c.script}. Do not rewrite it or split it up.`,
-    `2. Load it with a plain script tag (not type="module").`,
+    c.scriptType === 'module' ? '2. Load it with a module script tag.' : '2. Load it with a classic script tag.',
     `3. ${c.docs.replace(/^.*?registers a custom element\.\s*/, '')}`,
     `What it does: ${c.description}`,
     `Docs and a live demo: ${s.url.replace(/\/?$/, '/')}${c.demo}`,

@@ -37,6 +37,18 @@ async function feed(p, js, ms) { // drive a progress control from 0 to 1 over ms
 
 // what each control's loop does, after a short beat at rest
 const PLAY = {
+  'aura-clash-ui/button': async (p) => { await press(p, '.unleash', 1000); await wait(p, 1700); },
+  'aura-clash-ui/slider': async (p) => { await drag(p, 'input[type=range]', 0.5, 1, 650); await wait(p, 1400); await drag(p, 'input[type=range]', 0.98, 0.5, 550); await wait(p, 850); },
+  'aura-clash-ui/meter': async (p) => { await click(p, '[data-lv="1"]'); await wait(p, 850); await click(p, '[data-lv="3"]'); await wait(p, 2100); },
+  'aura-clash-ui/checkbox': async (p) => { await click(p, '.parry-row'); await wait(p, 1100); await click(p, '.parry-row', 1); await wait(p, 1400); },
+  'aura-clash-ui/toggle': async (p) => { await click(p, '.tp'); await wait(p, 1600); await click(p, '.tp'); await wait(p, 1300); },
+  'aura-clash-ui/tabs': async (p) => { await click(p, '#tab-2'); await wait(p, 1100); await click(p, '#tab-3'); await wait(p, 1200); },
+  'aura-clash-ui/input': async (p) => { await type(p, 'aura-input input', 'Overdrive', 130); await p.keyboard.press('Enter'); await wait(p, 1650); },
+  'aura-clash-ui/radio': async (p) => { await click(p, 'label[data-el=Flame]'); await wait(p, 1200); await click(p, 'label[data-el=Gale]'); await wait(p, 1400); },
+  'aura-clash-ui/hold': async (p) => { await press(p, '.seal-btn', 3600); await wait(p, 1300); },
+  'aura-clash-ui/toast': async (p) => { await click(p, '.nm-send'); await wait(p, 1800); await click(p, 'aura-toast .x'); await wait(p, 1600); },
+  'aura-clash-ui/dropzone': async (p) => { await click(p, '[data-dz="demo"]'); await wait(p, 6100); },
+  'aura-clash-ui/copy': async (p) => { await click(p, '.copy-btn'); await wait(p, 2400); },
   // Fruit Studio UI: swipe-driven porcelain fruit controls
   'fruit-studio-ui/toggle': async (p) => {
     const [, , b] = await center(p, 'fruit-toggle');
