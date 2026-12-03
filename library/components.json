@@ -1,6 +1,15 @@
 {
  "sets": [
   {
+   "id": "hangtag-ui",
+   "name": "Hangtag UI",
+   "url": "https://hangtag-ui.vercel.app",
+   "repo": "finktheartist/hangtag-ui",
+   "paper": "#ffffff",
+   "made": "three.js PBR, a Blender cloth-sim polybag and recorded sound",
+   "tagline": "Pull a hangtag down until its cord lock clicks, slam a quick-release buckle shut, or get a notification sealed in an inflated polybag. Eight controls made of streetwear hardware, each with the recorded sound of the thing it is made of."
+  },
+  {
    "id": "aura-clash-ui",
    "name": "Aura Clash UI",
    "url": "https://aura-clash-ui.vercel.app",
@@ -83,6 +92,214 @@
   }
  ],
  "components": [
+  {
+   "id": "hangtag-ui/button",
+   "set": "hangtag-ui",
+   "name": "button",
+   "title": "Button",
+   "kind": "Buttons",
+   "description": "A stiff white card button with its label in quotation marks. Press it and it gives like a button sewn into heavy canvas; let go and it turns safety orange, says CONFIRMED, and an X bar-tack stitches itself into the corner, with the sound of an industrial sewing machine.",
+   "docs": "Hangtag Button is a plain script that registers a custom element. Load /hangtag-ui/button.js with a script tag (not a module), then use <hangtag-button>Submit</hangtag-button>. Listen for click; type=\"submit\" submits its form. The text inside is shown as the label, in quotation marks.",
+   "tag": "hangtag-button",
+   "file": "button/button.js",
+   "demo": "button/",
+   "script": "/hangtag-ui/button.js",
+   "install": "npx shadcn add finktheartist/hangtag-ui/button",
+   "size": {
+    "w": 640,
+    "h": 270,
+    "box": [
+     170,
+     0,
+     300,
+     258
+    ],
+    "bg": "rgb(255, 255, 255)"
+   },
+   "loop": true
+  },
+  {
+   "id": "hangtag-ui/toggle",
+   "set": "hangtag-ui",
+   "name": "toggle",
+   "title": "Toggle",
+   "kind": "Selection",
+   "description": "A switch that is a black anodised quick-release buckle on two stubs of webbing, in three.js. Off, the halves sit apart with OFF etched on the face. Switch it on and they slam shut, the release ears flick out in safety orange and an orange bolt slides into the window.",
+   "docs": "Hangtag Toggle is a plain script that registers a custom element. Load /hangtag-ui/toggle.js with a script tag (not a module), then use <hangtag-toggle label=\"Lights\"></hangtag-toggle>. Read el.checked and listen for change. Works in forms with a name. three.js is inside the file.",
+   "tag": "hangtag-toggle",
+   "file": "toggle/toggle.js",
+   "demo": "toggle/",
+   "script": "/hangtag-ui/toggle.js",
+   "install": "npx shadcn add finktheartist/hangtag-ui/toggle",
+   "size": {
+    "w": 640,
+    "h": 270,
+    "box": [
+     64,
+     0,
+     512,
+     270
+    ],
+    "bg": "rgb(255, 255, 255)"
+   },
+   "loop": true
+  },
+  {
+   "id": "hangtag-ui/slider",
+   "set": "hangtag-ui",
+   "name": "slider",
+   "title": "Slider",
+   "kind": "Inputs",
+   "description": "A slider that is heavy yellow woven webbing run through a matte black cam buckle. The buckle is the thumb and shows the value on its plate; drag it and the webbing ratchets through one tick at a time, higher in pitch as the strap tightens.",
+   "docs": "Hangtag Slider is a plain script that registers a custom element. Load /hangtag-ui/slider.js with a script tag (not a module), then use <hangtag-slider value=\"68\" label=\"Tension\"></hangtag-slider>, with min, max and step. Read el.value; it fires input and change. Works in forms with a name.",
+   "tag": "hangtag-slider",
+   "file": "slider/slider.js",
+   "demo": "slider/",
+   "script": "/hangtag-ui/slider.js",
+   "install": "npx shadcn add finktheartist/hangtag-ui/slider",
+   "size": {
+    "w": 640,
+    "h": 270,
+    "box": [
+     84,
+     0,
+     472,
+     270
+    ],
+    "bg": "rgb(255, 255, 255)"
+   },
+   "loop": true
+  },
+  {
+   "id": "hangtag-ui/checkbox",
+   "set": "hangtag-ui",
+   "name": "checkbox",
+   "title": "Checkbox",
+   "kind": "Selection",
+   "description": "A checkbox that is a square patch of crinkled mint Tyvek with orange bar-tacks at the corners, drawn by a shader so the creases catch the light. Tick it and a rubber stamp lands: a big black X and a word, a size too big and then settling, with a thud.",
+   "docs": "Hangtag Checkbox is a plain script that registers a custom element. Load /hangtag-ui/checkbox.js with a script tag (not a module), then use <hangtag-checkbox>Verified</hangtag-checkbox>. Read el.checked and listen for change. Works in forms with a name. The text inside is its accessible name and is not shown; the stamped word is the stamp attribute.",
+   "tag": "hangtag-checkbox",
+   "file": "checkbox/checkbox.js",
+   "demo": "checkbox/",
+   "script": "/hangtag-ui/checkbox.js",
+   "install": "npx shadcn add finktheartist/hangtag-ui/checkbox",
+   "size": {
+    "w": 640,
+    "h": 270,
+    "box": [
+     200,
+     22,
+     240,
+     206
+    ],
+    "bg": "rgb(255, 255, 255)"
+   },
+   "loop": true
+  },
+  {
+   "id": "hangtag-ui/input",
+   "set": "hangtag-ui",
+   "name": "input",
+   "title": "Text input",
+   "kind": "Inputs",
+   "description": "A text field that is a woven cotton garment label, THIS ITEM BELONGS TO, stitched down both sides, with a line to write on. Every letter is the clack of an embossing label-maker key; Enter stamps it SAVED.",
+   "docs": "Hangtag Text input is a plain script that registers a custom element. Load /hangtag-ui/input.js with a script tag (not a module), then use <hangtag-input label=\"Owner\" placeholder=\"Type name\"></hangtag-input>. Read and set el.value; it fires input and change, and hangtag:save on Enter. Works in forms with a name.",
+   "tag": "hangtag-input",
+   "file": "input/input.js",
+   "demo": "input/",
+   "script": "/hangtag-ui/input.js",
+   "install": "npx shadcn add finktheartist/hangtag-ui/input",
+   "size": {
+    "w": 640,
+    "h": 270,
+    "box": [
+     150,
+     0,
+     340,
+     270
+    ],
+    "bg": "rgb(255, 255, 255)"
+   },
+   "loop": true
+  },
+  {
+   "id": "hangtag-ui/tabs",
+   "set": "hangtag-ui",
+   "name": "tabs",
+   "title": "Tabs",
+   "kind": "Navigation",
+   "description": "Tabs that are three frosted plastic hangtags, each on its own braided pull-cord, hanging from one moulded safety-orange plastic piece with three ports, in three.js. Pull a tag down until the cord lock clicks and let go: the cord snaps back up and that tab is chosen.",
+   "docs": "Hangtag Tabs is a plain script that registers a custom element. Load /hangtag-ui/tabs.js with a script tag (not a module), then use <hangtag-tabs label=\"Sections\"><option>Index</option><option>Specs</option><option>Drop</option></hangtag-tabs>, always three. Listen for change (e.detail: index, value, label) and show the panel yourself. three.js is inside the file.",
+   "tag": "hangtag-tabs",
+   "file": "tabs/tabs.js",
+   "demo": "tabs/",
+   "script": "/hangtag-ui/tabs.js",
+   "install": "npx shadcn add finktheartist/hangtag-ui/tabs",
+   "size": {
+    "w": 640,
+    "h": 284,
+    "box": [
+     146,
+     0,
+     349,
+     284
+    ],
+    "bg": "rgb(255, 255, 255)"
+   },
+   "loop": true
+  },
+  {
+   "id": "hangtag-ui/progress",
+   "set": "hangtag-ui",
+   "name": "progress",
+   "title": "Progress",
+   "kind": "Loading",
+   "description": "A loading bar under a flat acrylic faceplate with a machined chamfer, drawn by a shader so the glass catches the light. Hazard stripes march along the fill behind a LOADING tag; at a hundred it turns safety orange, says READY, and a thermal label printer whirs and cuts.",
+   "docs": "Hangtag Progress is a plain script that registers a custom element. Load /hangtag-ui/progress.js with a script tag (not a module), then use <hangtag-progress label=\"Uploading\"></hangtag-progress> and call el.set(n) with progress from 0 to 1. Listen for hangtag:done (fires once). el.reset() for the next task.",
+   "tag": "hangtag-progress",
+   "file": "progress/progress.js",
+   "demo": "progress/",
+   "script": "/hangtag-ui/progress.js",
+   "install": "npx shadcn add finktheartist/hangtag-ui/progress",
+   "size": {
+    "w": 640,
+    "h": 316,
+    "box": [
+     124,
+     0,
+     392,
+     316
+    ],
+    "bg": "rgb(255, 255, 255)"
+   },
+   "loop": true
+  },
+  {
+   "id": "hangtag-ui/toast",
+   "set": "hangtag-ui",
+   "name": "toast",
+   "title": "Toast",
+   "kind": "Feedback",
+   "description": "A notification sealed in an inflated clear polybag, drawn in three.js from a Blender cloth simulation. Call show() and the bag drops in with a crinkle: a black card inside carries the message, and the film over it bulges and catches the light along its shoulders.",
+   "docs": "Hangtag Toast is a plain script that registers a custom element. Load /hangtag-ui/toast.js with a script tag (not a module), put <hangtag-toast></hangtag-toast> where toasts should appear and call el.show(\"Saved\", \"Order packed\"). It stays for the duration attribute (3.8 s) or until el.hide(). three.js is inside the file.",
+   "tag": "hangtag-toast",
+   "file": "toast/toast.js",
+   "demo": "toast/",
+   "script": "/hangtag-ui/toast.js",
+   "install": "npx shadcn add finktheartist/hangtag-ui/toast",
+   "size": {
+    "w": 640,
+    "h": 270,
+    "box": [
+     140,
+     0,
+     360,
+     270
+    ],
+    "bg": "rgb(255, 255, 255)"
+   },
+   "loop": true
+  },
   {
    "id": "aura-clash-ui/button",
    "set": "aura-clash-ui",

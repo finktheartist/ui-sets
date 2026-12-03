@@ -37,6 +37,20 @@ async function feed(p, js, ms) { // drive a progress control from 0 to 1 over ms
 
 // what each control's loop does, after a short beat at rest
 const PLAY = {
+  'hangtag-ui/button': async (p) => { await click(p, 'hangtag-button'); await wait(p, 3000); },
+  'hangtag-ui/toggle': async (p) => { await click(p, 'hangtag-toggle'); await wait(p, 1500); await click(p, 'hangtag-toggle'); await wait(p, 1200); },
+  'hangtag-ui/slider': async (p) => { await drag(p, 'hangtag-slider', 0.68, 0.96, 750); await wait(p, 900); await drag(p, 'hangtag-slider', 0.96, 0.3, 650); await wait(p, 900); },
+  'hangtag-ui/checkbox': async (p) => { await click(p, 'hangtag-checkbox'); await wait(p, 1400); await click(p, 'hangtag-checkbox'); await wait(p, 1000); },
+  'hangtag-ui/input': async (p) => { await click(p, 'hangtag-input', 0); await p.keyboard.press('Control+a'); await p.keyboard.type('Lab 02', { delay: 130 }); await p.keyboard.press('Enter'); await wait(p, 1700); },
+  'hangtag-ui/tabs': async (p) => { // pull the third tag down past its cord lock and let go, then tap the first
+    const b = await p.locator('hangtag-tabs').first().boundingBox(), x = b.x + b.width * 0.765, y = b.y + b.height * 0.6;
+    await p.mouse.move(x, y, { steps: 8 }); await p.mouse.down();
+    for (let i = 1; i <= 24; i++) { await p.mouse.move(x + i * 0.1, y + b.height * 0.28 * (1 - (1 - i / 24) ** 2)); await wait(p, 18); }
+    await wait(p, 120); await p.mouse.up(); await wait(p, 1500);
+    await p.mouse.click(b.x + b.width * 0.235, b.y + b.height * 0.6); await wait(p, 1400);
+  },
+  'hangtag-ui/progress': async (p) => { await click(p, '#run'); await wait(p, 7600); },
+  'hangtag-ui/toast': async (p) => { await click(p, '#show'); await wait(p, 2800); },
   'aura-clash-ui/button': async (p) => { await press(p, '.unleash', 1000); await wait(p, 1700); },
   'aura-clash-ui/slider': async (p) => { await drag(p, 'input[type=range]', 0.5, 1, 650); await wait(p, 1400); await drag(p, 'input[type=range]', 0.98, 0.5, 550); await wait(p, 850); },
   'aura-clash-ui/meter': async (p) => { await click(p, '[data-lv="1"]'); await wait(p, 850); await click(p, '[data-lv="3"]'); await wait(p, 2100); },
@@ -159,7 +173,7 @@ const PLAY = {
   'pixel-worlds/sigil': async (p) => { await wait(p, 6000); },
 };
 
-const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/chromium', args: ['--force-device-scale-factor=2'] });
+const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/chromium', args: ['--force-device-scale-factor=2', ...(process.env.CHROME_ARGS || '').split(' ').filter(Boolean)] }); // CHROME_ARGS='--ignore-gpu-blocklist --enable-gpu' draws WebGL on the graphics card
 for (const c of data.components) {
   if (only === '--missing' ? existsSync(`library/loops/${c.set}--${c.name}.mp4`) : only && !c.id.includes(only)) continue;
   if (!PLAY[c.id]) { console.log('no script for', c.id); continue; }

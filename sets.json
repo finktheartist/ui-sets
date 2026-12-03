@@ -1,6 +1,23 @@
 {
   "sets": [
     {
+      "id": "hangtag-ui",
+      "name": "Hangtag UI",
+      "tagline": "Pull a hangtag down until its cord lock clicks, slam a quick-release buckle shut, or get a notification sealed in an inflated polybag. Eight controls made of streetwear hardware, each with the recorded sound of the thing it is made of.",
+      "count": 8,
+      "made": "three.js PBR, a Blender cloth-sim polybag and recorded sound",
+      "url": "https://hangtag-ui.vercel.app",
+      "repo": "finktheartist/hangtag-ui",
+      "status": "live",
+      "paper": "#ffffff",
+      "demos": [
+        { "name": "Pull-cord tabs", "path": "tabs/", "height": 360 },
+        { "name": "Buckle toggle", "path": "toggle/", "height": 340 },
+        { "name": "Polybag toast", "path": "toast/", "height": 340 },
+        { "name": "Strap slider", "path": "slider/", "height": 340 }
+      ]
+    },
+    {
       "id": "aura-clash-ui",
       "name": "Aura Clash UI",
       "tagline": "Hold a button to charge a finishing blow, drag a slider to break a beam clash, or drop a file into an alchemy circle. Twelve controls borrow their timing from anime fighting games.",
