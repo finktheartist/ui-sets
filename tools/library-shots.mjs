@@ -13,7 +13,7 @@ const data = JSON.parse(readFileSync('library/components.json', 'utf8'));
 const paper = Object.fromEntries(data.sets.map((s) => [s.id, s.paper]));
 mkdirSync('library/thumbs', { recursive: true });
 let sizes = {}; try { sizes = JSON.parse(readFileSync('library/sizes.json', 'utf8')); } catch {}
-const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/chromium' });
+const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/chromium', args: (process.env.CHROME_ARGS || '').split(' ').filter(Boolean) }); // CHROME_ARGS for the WebGL sets, as in library-loops.mjs
 const page = await browser.newPage({ viewport: { width: 640, height: 400 }, deviceScaleFactor: 2 });
 for (const c of data.components) {
   if (only && !c.id.includes(only)) continue;

@@ -1,6 +1,24 @@
 {
  "sets": [
   {
+   "id": "fellowship-ui",
+   "name": "The Fellowship",
+   "url": "https://fellowship-ui.vercel.app",
+   "repo": "finktheartist/fellowship-ui",
+   "paper": "#0f1113",
+   "made": "Blender-rendered props and generated paintings, lit again in the browser",
+   "tagline": "The nine-step stepper is nine people around a table, and each one says a line out loud. The loader is a gold ring whose lettering catches fire, and hold to confirm opens a gate of runes. Twenty-seven ordinary controls, each built as a prop from a fantasy film."
+  },
+  {
+   "id": "kaiju-ui",
+   "name": "Kaiju UI",
+   "url": "https://kaiju-ui.vercel.app",
+   "repo": "finktheartist/kaiju-ui",
+   "paper": "#f5f1e7",
+   "made": "Blender-rendered monsters over generated miniature plates, drawn on canvas",
+   "tagline": "The password field is a pair of blast doors with a monster behind them, the progress bar is a tower being climbed, and the dial burns a ring of tanks one stop at a time. Sixteen ordinary controls, each staged as a scene from a monster movie shot on miniatures."
+  },
+  {
    "id": "hangtag-ui",
    "name": "Hangtag UI",
    "url": "https://hangtag-ui.vercel.app",
@@ -92,6 +110,1124 @@
   }
  ],
  "components": [
+  {
+   "id": "fellowship-ui/council",
+   "set": "fellowship-ui",
+   "name": "council",
+   "title": "Council",
+   "kind": "Inputs",
+   "description": "A round table seen from above with nine people seated around it. Each step, the next one lays an offering on the table (sword, bow, axe, staff, shield, dagger, sling, spear, ring) and says a line out loud. The value is how many have pledged, 0 to 9.",
+   "docs": "Council is a plain script that registers a custom element. Load /fellowship-ui/council.js with a script tag (not a module), then use <fellowship-council></fellowship-council>. Read el.value (0 to 9 pledges) and listen for change. el.play() runs all nine in order; calling it again pauses.",
+   "tag": "fellowship-council",
+   "file": "council/council.js",
+   "demo": "council/",
+   "script": "/fellowship-ui/council.js",
+   "install": "npx shadcn add finktheartist/fellowship-ui/council",
+   "size": {
+    "w": 640,
+    "h": 608,
+    "box": [
+     0,
+     0,
+     640,
+     608
+    ],
+    "bg": "rgb(15, 17, 19)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fellowship-ui/eye",
+   "set": "fellowship-ui",
+   "name": "eye",
+   "title": "Eye",
+   "kind": "Status",
+   "description": "A burning eye inside a glass ball that shows what an AI agent is doing. Nine states: idle, listening, thinking, tool, speaking, waiting, done, error and asleep. Each has its own movement, colour and sound.",
+   "docs": "Eye is a plain script that registers a custom element. Load /fellowship-ui/eye.js with a script tag (not a module), then use <fellowship-eye></fellowship-eye>. Set el.state to idle, listening, thinking, tool, speaking, waiting, done, error or asleep from your own agent. It fires change with detail.state.",
+   "tag": "fellowship-eye",
+   "file": "eye/eye.js",
+   "demo": "eye/",
+   "script": "/fellowship-ui/eye.js",
+   "install": "npx shadcn add finktheartist/fellowship-ui/eye",
+   "size": {
+    "w": 640,
+    "h": 520,
+    "box": [
+     0,
+     0,
+     640,
+     520
+    ],
+    "bg": "rgb(15, 17, 19)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fellowship-ui/ring",
+   "set": "fellowship-ui",
+   "name": "ring",
+   "title": "Ring",
+   "kind": "Loading",
+   "description": "A loader from 0 to 100. A gold ring floats over its shadow with a line of lettering cut into each wall. Fire travels round it and the letters it has passed stay lit, along the inside for the first half and the outside for the second. The percentage is read in the middle.",
+   "docs": "Ring is a plain script that registers a custom element. Load /fellowship-ui/ring.js with a script tag (not a module), then use <fellowship-ring></fellowship-ring>. Set el.value (0 to 100) from your own progress; that is silent. el.play() fills it from empty with its sounds and fires change when it closes at 100.",
+   "tag": "fellowship-ring",
+   "file": "ring/ring.js",
+   "demo": "ring/",
+   "script": "/fellowship-ui/ring.js",
+   "install": "npx shadcn add finktheartist/fellowship-ui/ring",
+   "size": {
+    "w": 640,
+    "h": 320,
+    "box": [
+     0,
+     0,
+     640,
+     320
+    ],
+    "bg": "rgb(15, 17, 19)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fellowship-ui/gate",
+   "set": "fellowship-ui",
+   "name": "gate",
+   "title": "Moon Gate",
+   "kind": "Buttons",
+   "description": "A hold-to-confirm button. Two leaves of dark stone stand in a carved arch between two silver trees. Hold the star and seven runes on the arch light one by one; keep holding until the last and the leaves part on a moonlit valley. A press closes it.",
+   "docs": "Moon Gate is a plain script that registers a custom element. Load /fellowship-ui/gate.js with a script tag (not a module), then use <fellowship-gate></fellowship-gate>. It fires open after a hold of about 1.1 seconds and close on the next press. Read el.value (0 or 1) and listen for change.",
+   "tag": "fellowship-gate",
+   "file": "gate/gate.js",
+   "demo": "gate/",
+   "script": "/fellowship-ui/gate.js",
+   "install": "npx shadcn add finktheartist/fellowship-ui/gate",
+   "size": {
+    "w": 640,
+    "h": 384,
+    "box": [
+     44,
+     0,
+     552,
+     384
+    ],
+    "bg": "rgb(15, 17, 19)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fellowship-ui/door",
+   "set": "fellowship-ui",
+   "name": "door",
+   "title": "Round Door",
+   "kind": "Selection",
+   "description": "A two-state switch. A round green door with a brass knob rolls from one end of an oak board to the other, under a roof of turf and flowers. On, it uncovers a leaded window with the hearth lit behind it; off, it covers the window and uncovers a silver moon.",
+   "docs": "Round Door is a plain script that registers a custom element. Load /fellowship-ui/door.js with a script tag (not a module), then use <fellowship-door></fellowship-door>. Read el.value (1 on, 0 off) and listen for change.",
+   "tag": "fellowship-door",
+   "file": "door/door.js",
+   "demo": "door/",
+   "script": "/fellowship-ui/door.js",
+   "install": "npx shadcn add finktheartist/fellowship-ui/door",
+   "size": {
+    "w": 640,
+    "h": 347,
+    "box": [
+     24,
+     0,
+     592,
+     347
+    ],
+    "bg": "rgb(15, 17, 19)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fellowship-ui/sword",
+   "set": "fellowship-ui",
+   "name": "sword",
+   "title": "Reforged",
+   "kind": "Selection",
+   "description": "A two-state switch for \"merge\" and \"separate\". A broken sword lies on red velvet with its two halves glowing at the break; slide the hilt toward the tip and the blade is forged back into one.",
+   "docs": "Reforged is a plain script that registers a custom element. Load /fellowship-ui/sword.js with a script tag (not a module), then use <fellowship-sword></fellowship-sword>. Read el.value (0 separate, 1 merged) and listen for change, or for merge and separate.",
+   "tag": "fellowship-sword",
+   "file": "sword/sword.js",
+   "demo": "sword/",
+   "script": "/fellowship-ui/sword.js",
+   "install": "npx shadcn add finktheartist/fellowship-ui/sword",
+   "size": {
+    "w": 640,
+    "h": 413,
+    "box": [
+     4,
+     0,
+     632,
+     413
+    ],
+    "bg": "rgb(15, 17, 19)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fellowship-ui/glass",
+   "set": "fellowship-ui",
+   "name": "glass",
+   "title": "Star-glass",
+   "kind": "Selection",
+   "description": "A theme switch. A glass phial holds a small white star; lift the stopper and the light comes out, and the page switches to a light theme by putting the class \"day\" on the html element.",
+   "docs": "Star-glass is a plain script that registers a custom element. Load /fellowship-ui/glass.js with a script tag (not a module), then use <fellowship-glass></fellowship-glass>. It toggles the class \"day\" on <html>; style your light theme under :root.day. Read el.value (0 dark, 1 light) and listen for change.",
+   "tag": "fellowship-glass",
+   "file": "glass/glass.js",
+   "demo": "glass/",
+   "script": "/fellowship-ui/glass.js",
+   "install": "npx shadcn add finktheartist/fellowship-ui/glass",
+   "size": {
+    "w": 640,
+    "h": 413,
+    "box": [
+     4,
+     0,
+     632,
+     413
+    ],
+    "bg": "rgb(15, 17, 19)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fellowship-ui/bread",
+   "set": "fellowship-ui",
+   "name": "bread",
+   "title": "Waybread",
+   "kind": "Inputs",
+   "description": "A counter from 0 to 4. Four squares of golden bread sit in a green leaf wrapper; tap one to serve it and tap its empty space to put it back.",
+   "docs": "Waybread is a plain script that registers a custom element. Load /fellowship-ui/bread.js with a script tag (not a module), then use <fellowship-bread></fellowship-bread>. Read el.value (0 to 4 served) and listen for change; detail.portions is a bit mask of which squares.",
+   "tag": "fellowship-bread",
+   "file": "bread/bread.js",
+   "demo": "bread/",
+   "script": "/fellowship-ui/bread.js",
+   "install": "npx shadcn add finktheartist/fellowship-ui/bread",
+   "size": {
+    "w": 640,
+    "h": 413,
+    "box": [
+     4,
+     0,
+     632,
+     413
+    ],
+    "bg": "rgb(15, 17, 19)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fellowship-ui/pool",
+   "set": "fellowship-ui",
+   "name": "pool",
+   "title": "Seeing pool",
+   "kind": "Inputs",
+   "description": "A comparison slider from 0 to 100. A silver basin of water shows a white city by day on one side and by night on the other; drag the floating leaf to move the line between them.",
+   "docs": "Seeing pool is a plain script that registers a custom element. Load /fellowship-ui/pool.js with a script tag (not a module), then use <fellowship-pool></fellowship-pool>. Read el.value (0 to 100, the share in daylight) and listen for input while it moves.",
+   "tag": "fellowship-pool",
+   "file": "pool/pool.js",
+   "demo": "pool/",
+   "script": "/fellowship-ui/pool.js",
+   "install": "npx shadcn add finktheartist/fellowship-ui/pool",
+   "size": {
+    "w": 640,
+    "h": 413,
+    "box": [
+     4,
+     0,
+     632,
+     413
+    ],
+    "bg": "rgb(15, 17, 19)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fellowship-ui/moth",
+   "set": "fellowship-ui",
+   "name": "moth",
+   "title": "Summons",
+   "kind": "Buttons",
+   "description": "A hold-to-confirm button for asking for help. A pale moth rests on a dark stone tower; hold until the gold ring fills, let go, and it flies. Tap to call it back.",
+   "docs": "Summons is a plain script that registers a custom element. Load /fellowship-ui/moth.js with a script tag (not a module), then use <fellowship-moth></fellowship-moth>. Listen for request-help (a full hold) and recall. el.value is 0 perched, 1 sent.",
+   "tag": "fellowship-moth",
+   "file": "moth/moth.js",
+   "demo": "moth/",
+   "script": "/fellowship-ui/moth.js",
+   "install": "npx shadcn add finktheartist/fellowship-ui/moth",
+   "size": {
+    "w": 640,
+    "h": 413,
+    "box": [
+     4,
+     0,
+     632,
+     413
+    ],
+    "bg": "rgb(15, 17, 19)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fellowship-ui/dam",
+   "set": "fellowship-ui",
+   "name": "dam",
+   "title": "Dam",
+   "kind": "Buttons",
+   "description": "A hold-to-confirm button for a destructive action, with undo. A timber dam holds a mountain pool above a forge; pull the pin up and let go, the dam breaks, the forge is flooded and a five-item queue is cleared. Undo puts it back.",
+   "docs": "Dam is a plain script that registers a custom element. Load /fellowship-ui/dam.js with a script tag (not a module), then use <fellowship-dam></fellowship-dam>. Listen for clear-queue (the dam broke) and restore (Undo). el.value is 0 closed, 1 flooded.",
+   "tag": "fellowship-dam",
+   "file": "dam/dam.js",
+   "demo": "dam/",
+   "script": "/fellowship-ui/dam.js",
+   "install": "npx shadcn add finktheartist/fellowship-ui/dam",
+   "size": {
+    "w": 640,
+    "h": 413,
+    "box": [
+     4,
+     0,
+     632,
+     413
+    ],
+    "bg": "rgb(15, 17, 19)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fellowship-ui/bell",
+   "set": "fellowship-ui",
+   "name": "bell",
+   "title": "Bell",
+   "kind": "Selection",
+   "description": "An on/off switch for notifications. A brass bell hangs in an oak and green arch; tap it and a red felt damper rises to mute it, tap again and it swings and rings.",
+   "docs": "Bell is a plain script that registers a custom element. Load /fellowship-ui/bell.js with a script tag (not a module), then use <fellowship-bell></fellowship-bell>. Read el.value (1 ringing, 0 damped) and listen for change. It works in a form with a name.",
+   "tag": "fellowship-bell",
+   "file": "bell/bell.js",
+   "demo": "bell/",
+   "script": "/fellowship-ui/bell.js",
+   "install": "npx shadcn add finktheartist/fellowship-ui/bell",
+   "size": {
+    "w": 640,
+    "h": 185,
+    "box": [
+     114,
+     0,
+     412,
+     185
+    ],
+    "bg": "rgb(15, 17, 19)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fellowship-ui/reveal",
+   "set": "fellowship-ui",
+   "name": "reveal",
+   "title": "Reveal",
+   "kind": "Buttons",
+   "description": "A press-and-hold reveal. An iron shutter in an oak door hatch lifts while you hold its brass ring and shows a short message; let go and it drops shut.",
+   "docs": "Reveal is a plain script that registers a custom element. Load /fellowship-ui/reveal.js with a script tag (not a module), then use <fellowship-reveal message=\"Northmere\"></fellowship-reveal>. Read el.value (1 while it is held open, otherwise 0) and listen for change. It works in a form with a name.",
+   "tag": "fellowship-reveal",
+   "file": "reveal/reveal.js",
+   "demo": "reveal/",
+   "script": "/fellowship-ui/reveal.js",
+   "install": "npx shadcn add finktheartist/fellowship-ui/reveal",
+   "size": {
+    "w": 640,
+    "h": 185,
+    "box": [
+     114,
+     0,
+     412,
+     185
+    ],
+    "bg": "rgb(15, 17, 19)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fellowship-ui/type",
+   "set": "fellowship-ui",
+   "name": "type",
+   "title": "Text size",
+   "kind": "Selection",
+   "description": "A three-way choice of text size. Three ivory keys, each cut with a larger letter A, stand on a gilded base; press one for 85%, 100% or 125%.",
+   "docs": "Text size is a plain script that registers a custom element. Load /fellowship-ui/type.js with a script tag (not a module), then use <fellowship-type></fellowship-type>. Read el.value (0, 1 or 2, for 85%, 100% and 125%) and listen for change. It works in a form with a name.",
+   "tag": "fellowship-type",
+   "file": "type/type.js",
+   "demo": "type/",
+   "script": "/fellowship-ui/type.js",
+   "install": "npx shadcn add finktheartist/fellowship-ui/type",
+   "size": {
+    "w": 640,
+    "h": 185,
+    "box": [
+     114,
+     0,
+     412,
+     185
+    ],
+    "bg": "rgb(15, 17, 19)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fellowship-ui/refresh",
+   "set": "fellowship-ui",
+   "name": "refresh",
+   "title": "Refresh",
+   "kind": "Buttons",
+   "description": "A pull-to-refresh control. An iron ring hangs from an eight-sided stone door; pull it down and let go, or tap it, and it fires refresh while blue light runs through the carving.",
+   "docs": "Refresh is a plain script that registers a custom element. Load /fellowship-ui/refresh.js with a script tag (not a module), then use <fellowship-refresh></fellowship-refresh>. Read el.value (always 0; listen for refresh) and listen for refresh, or for change. It works in a form with a name.",
+   "tag": "fellowship-refresh",
+   "file": "refresh/refresh.js",
+   "demo": "refresh/",
+   "script": "/fellowship-ui/refresh.js",
+   "install": "npx shadcn add finktheartist/fellowship-ui/refresh",
+   "size": {
+    "w": 640,
+    "h": 185,
+    "box": [
+     114,
+     0,
+     412,
+     185
+    ],
+    "bg": "rgb(15, 17, 19)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fellowship-ui/timer",
+   "set": "fellowship-ui",
+   "name": "timer",
+   "title": "Timer",
+   "kind": "Inputs",
+   "description": "A countdown timer set on a dial. Turn the leaf round a bronze wheel in five-minute steps up to an hour, tap the middle to start or pause, and it fires elapsed when the time is up.",
+   "docs": "Timer is a plain script that registers a custom element. Load /fellowship-ui/timer.js with a script tag (not a module), then use <fellowship-timer></fellowship-timer>. Read el.value (the time set, in five-minute steps, 0 to 12) and listen for elapsed, or for change. It works in a form with a name.",
+   "tag": "fellowship-timer",
+   "file": "timer/timer.js",
+   "demo": "timer/",
+   "script": "/fellowship-ui/timer.js",
+   "install": "npx shadcn add finktheartist/fellowship-ui/timer",
+   "size": {
+    "w": 640,
+    "h": 185,
+    "box": [
+     114,
+     0,
+     412,
+     185
+    ],
+    "bg": "rgb(15, 17, 19)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fellowship-ui/music",
+   "set": "fellowship-ui",
+   "name": "music",
+   "title": "Playhead",
+   "kind": "Inputs",
+   "description": "A seek bar for a 30-second tune. An amber disc slides along an oak bough wound with leaves; tap it to play or pause the harp tune inside the file, slide it to seek.",
+   "docs": "Playhead is a plain script that registers a custom element. Load /fellowship-ui/music.js with a script tag (not a module), then use <fellowship-music></fellowship-music>. Read el.value (the playhead in seconds, 0 to 30) and listen for ended, or for change. It works in a form with a name.",
+   "tag": "fellowship-music",
+   "file": "music/music.js",
+   "demo": "music/",
+   "script": "/fellowship-ui/music.js",
+   "install": "npx shadcn add finktheartist/fellowship-ui/music",
+   "size": {
+    "w": 640,
+    "h": 185,
+    "box": [
+     114,
+     0,
+     412,
+     185
+    ],
+    "bg": "rgb(15, 17, 19)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fellowship-ui/stereo",
+   "set": "fellowship-ui",
+   "name": "stereo",
+   "title": "Balance",
+   "kind": "Inputs",
+   "description": "A stereo balance slider. A jewelled clasp slides along a bridle strap between two gilded horse heads, and hoofbeats move from the left speaker to the right as it goes.",
+   "docs": "Balance is a plain script that registers a custom element. Load /fellowship-ui/stereo.js with a script tag (not a module), then use <fellowship-stereo></fellowship-stereo>. Read el.value (0 to 40; 20 is the centre, 0 hard left, 40 hard right) and listen for change. It works in a form with a name.",
+   "tag": "fellowship-stereo",
+   "file": "stereo/stereo.js",
+   "demo": "stereo/",
+   "script": "/fellowship-ui/stereo.js",
+   "install": "npx shadcn add finktheartist/fellowship-ui/stereo",
+   "size": {
+    "w": 640,
+    "h": 185,
+    "box": [
+     114,
+     0,
+     412,
+     185
+    ],
+    "bg": "rgb(15, 17, 19)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fellowship-ui/rain",
+   "set": "fellowship-ui",
+   "name": "rain",
+   "title": "Rain",
+   "kind": "Inputs",
+   "description": "A volume slider from 0 to 100. A timber sluice gate in a stone wall is raised to let more water through, and the sound of rain gets louder with it.",
+   "docs": "Rain is a plain script that registers a custom element. Load /fellowship-ui/rain.js with a script tag (not a module), then use <fellowship-rain></fellowship-rain>. Read el.value (the level, 0 to 100) and listen for change. It works in a form with a name.",
+   "tag": "fellowship-rain",
+   "file": "rain/rain.js",
+   "demo": "rain/",
+   "script": "/fellowship-ui/rain.js",
+   "install": "npx shadcn add finktheartist/fellowship-ui/rain",
+   "size": {
+    "w": 640,
+    "h": 185,
+    "box": [
+     114,
+     0,
+     412,
+     185
+    ],
+    "bg": "rgb(15, 17, 19)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fellowship-ui/send",
+   "set": "fellowship-ui",
+   "name": "send",
+   "title": "Send",
+   "kind": "Buttons",
+   "description": "A send button with a short progress. Press the red arrow and four beacon towers light one after another; it fires send at once and reads Sent when the last one is lit.",
+   "docs": "Send is a plain script that registers a custom element. Load /fellowship-ui/send.js with a script tag (not a module), then use <fellowship-send></fellowship-send>. Read el.value (0 ready, 1 once all four beacons are lit) and listen for send, or for change. It works in a form with a name.",
+   "tag": "fellowship-send",
+   "file": "send/send.js",
+   "demo": "send/",
+   "script": "/fellowship-ui/send.js",
+   "install": "npx shadcn add finktheartist/fellowship-ui/send",
+   "size": {
+    "w": 640,
+    "h": 185,
+    "box": [
+     114,
+     0,
+     412,
+     185
+    ],
+    "bg": "rgb(15, 17, 19)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fellowship-ui/focus",
+   "set": "fellowship-ui",
+   "name": "focus",
+   "title": "Silent Watch",
+   "kind": "Selection",
+   "description": "An on/off switch for a quiet mode. A crescent moon slides along a track of glowing green glass between dark spires; switched on, the light goes out and a moth settles on the engraved plate behind it. While it is on, a Playhead on the same page pauses and a Timer finishes without its chime.",
+   "docs": "Silent Watch is a plain script that registers a custom element. Load /fellowship-ui/focus.js with a script tag (not a module), then use <fellowship-focus></fellowship-focus>. Read el.value (1 while quiet, otherwise 0) and listen for change. It works in a form with a name.",
+   "tag": "fellowship-focus",
+   "file": "focus/focus.js",
+   "demo": "focus/",
+   "script": "/fellowship-ui/focus.js",
+   "install": "npx shadcn add finktheartist/fellowship-ui/focus",
+   "size": {
+    "w": 640,
+    "h": 185,
+    "box": [
+     114,
+     0,
+     412,
+     185
+    ],
+    "bg": "rgb(15, 17, 19)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fellowship-ui/lock",
+   "set": "fellowship-ui",
+   "name": "lock",
+   "title": "Lock",
+   "kind": "Selection",
+   "description": "A lock and unlock switch. Two iron jaws studded with spikes meet over a keyhole; tap the key or pull them apart from the middle and they open.",
+   "docs": "Lock is a plain script that registers a custom element. Load /fellowship-ui/lock.js with a script tag (not a module), then use <fellowship-lock></fellowship-lock>. Read el.value (0 locked, 1 unlocked) and listen for change. It works in a form with a name.",
+   "tag": "fellowship-lock",
+   "file": "lock/lock.js",
+   "demo": "lock/",
+   "script": "/fellowship-ui/lock.js",
+   "install": "npx shadcn add finktheartist/fellowship-ui/lock",
+   "size": {
+    "w": 640,
+    "h": 185,
+    "box": [
+     114,
+     0,
+     412,
+     185
+    ],
+    "bg": "rgb(15, 17, 19)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fellowship-ui/archive",
+   "set": "fellowship-ui",
+   "name": "archive",
+   "title": "Archive",
+   "kind": "Buttons",
+   "description": "A slide-to-archive control with undo. A small sailing boat is dragged across a strip of sea to the far side; for five seconds it offers Undo, and it can be restored at any time after.",
+   "docs": "Archive is a plain script that registers a custom element. Load /fellowship-ui/archive.js with a script tag (not a module), then use <fellowship-archive></fellowship-archive>. Read el.value (1 while archived, otherwise 0) and listen for archive, or for change. It works in a form with a name.",
+   "tag": "fellowship-archive",
+   "file": "archive/archive.js",
+   "demo": "archive/",
+   "script": "/fellowship-ui/archive.js",
+   "install": "npx shadcn add finktheartist/fellowship-ui/archive",
+   "size": {
+    "w": 640,
+    "h": 185,
+    "box": [
+     114,
+     0,
+     412,
+     185
+    ],
+    "bg": "rgb(15, 17, 19)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fellowship-ui/ward",
+   "set": "fellowship-ui",
+   "name": "ward",
+   "title": "Ward",
+   "kind": "Selection",
+   "description": "A block and allow switch. A stone bridge crosses a gap with a crystal-headed staff standing over it; press and the staff strikes, the bridge parts in the middle and a dome of blue light stands in the gap.",
+   "docs": "Ward is a plain script that registers a custom element. Load /fellowship-ui/ward.js with a script tag (not a module), then use <fellowship-ward></fellowship-ward>. Read el.value (1 blocked, 0 open) and listen for block, or for change. It works in a form with a name.",
+   "tag": "fellowship-ward",
+   "file": "ward/ward.js",
+   "demo": "ward/",
+   "script": "/fellowship-ui/ward.js",
+   "install": "npx shadcn add finktheartist/fellowship-ui/ward",
+   "size": {
+    "w": 640,
+    "h": 185,
+    "box": [
+     114,
+     0,
+     412,
+     185
+    ],
+    "bg": "rgb(15, 17, 19)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fellowship-ui/gallop",
+   "set": "fellowship-ui",
+   "name": "gallop",
+   "title": "Gallop",
+   "kind": "Inputs",
+   "description": "A speed slider from 0.5× to 2×. A silver clockwork horse gallops above a rail at the speed you set, with its hoofbeats in time.",
+   "docs": "Gallop is a plain script that registers a custom element. Load /fellowship-ui/gallop.js with a script tag (not a module), then use <fellowship-gallop></fellowship-gallop>. Read el.value (0 to 6; the speed is 0.5 + value / 4, so 0.5× to 2×) and listen for change. It works in a form with a name.",
+   "tag": "fellowship-gallop",
+   "file": "gallop/gallop.js",
+   "demo": "gallop/",
+   "script": "/fellowship-ui/gallop.js",
+   "install": "npx shadcn add finktheartist/fellowship-ui/gallop",
+   "size": {
+    "w": 640,
+    "h": 185,
+    "box": [
+     114,
+     0,
+     412,
+     185
+    ],
+    "bg": "rgb(15, 17, 19)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fellowship-ui/furnace",
+   "set": "fellowship-ui",
+   "name": "furnace",
+   "title": "Furnace",
+   "kind": "Buttons",
+   "description": "A hold-to-confirm button for something that cannot be undone. A gold band hangs over a pit of fire; hold for about a second and it drops in, turning as it falls. Let go early and nothing happens.",
+   "docs": "Furnace is a plain script that registers a custom element. Load /fellowship-ui/furnace.js with a script tag (not a module), then use <fellowship-furnace></fellowship-furnace>. Read el.value (1 once it has fallen, 0 before) and listen for confirm, or for change. It works in a form with a name.",
+   "tag": "fellowship-furnace",
+   "file": "furnace/furnace.js",
+   "demo": "furnace/",
+   "script": "/fellowship-ui/furnace.js",
+   "install": "npx shadcn add finktheartist/fellowship-ui/furnace",
+   "size": {
+    "w": 640,
+    "h": 185,
+    "box": [
+     114,
+     0,
+     412,
+     185
+    ],
+    "bg": "rgb(15, 17, 19)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fellowship-ui/rally",
+   "set": "fellowship-ui",
+   "name": "rally",
+   "title": "Rally",
+   "kind": "Selection",
+   "description": "An on/off switch. A great gilded horn lies above a row of five shields; press and the horn sounds and the shields rise one after another, each with its own knock.",
+   "docs": "Rally is a plain script that registers a custom element. Load /fellowship-ui/rally.js with a script tag (not a module), then use <fellowship-rally></fellowship-rally>. Read el.value (1 shields up, 0 at rest) and listen for rally, or for change. It works in a form with a name.",
+   "tag": "fellowship-rally",
+   "file": "rally/rally.js",
+   "demo": "rally/",
+   "script": "/fellowship-ui/rally.js",
+   "install": "npx shadcn add finktheartist/fellowship-ui/rally",
+   "size": {
+    "w": 640,
+    "h": 185,
+    "box": [
+     114,
+     0,
+     412,
+     185
+    ],
+    "bg": "rgb(15, 17, 19)"
+   },
+   "loop": true
+  },
+  {
+   "id": "kaiju-ui/password",
+   "set": "kaiju-ui",
+   "name": "password",
+   "title": "Password",
+   "kind": "Inputs",
+   "description": "A password field set in a pair of steel blast doors with a monster in the doorway. Helicopters shoot at it as you type; the stronger the password, the further it is driven back and the tighter the doors close. A strong password shuts them and three clasps lock.",
+   "docs": "Kaiju UI Password is a plain script that registers a custom element. Load /kaiju-ui/password.js with a script tag (not a module), then use <kaiju-password></kaiju-password>. Read el.value for the text and listen for input. The text is deliberately left out of form data.",
+   "tag": "kaiju-password",
+   "file": "password/password.js",
+   "demo": "password/",
+   "script": "/kaiju-ui/password.js",
+   "install": "npx shadcn add finktheartist/kaiju-ui/password",
+   "size": {
+    "w": 640,
+    "h": 336,
+    "box": [
+     39,
+     0,
+     562,
+     336
+    ],
+    "bg": "rgb(245, 241, 231)"
+   },
+   "loop": true
+  },
+  {
+   "id": "kaiju-ui/accordion",
+   "set": "kaiju-ui",
+   "name": "accordion",
+   "title": "Accordion",
+   "kind": "Navigation",
+   "description": "A three-row accordion (Story, Cast, Credits). Opening a row tears the paper and a different monster looks out of each: a stone crab, a horned harbor hatchling and a spiny urchin.",
+   "docs": "Kaiju UI Accordion is a plain script that registers a custom element. Load /kaiju-ui/accordion.js with a script tag (not a module), then use <kaiju-accordion></kaiju-accordion>. Read el.value (\"story\", \"cast\", \"credits\" or \"\") and listen for change.",
+   "tag": "kaiju-accordion",
+   "file": "accordion/accordion.js",
+   "demo": "accordion/",
+   "script": "/kaiju-ui/accordion.js",
+   "install": "npx shadcn add finktheartist/kaiju-ui/accordion",
+   "size": {
+    "w": 640,
+    "h": 336,
+    "box": [
+     39,
+     0,
+     562,
+     336
+    ],
+    "bg": "rgb(245, 241, 231)"
+   },
+   "loop": true
+  },
+  {
+   "id": "kaiju-ui/progress",
+   "set": "kaiju-ui",
+   "name": "progress",
+   "title": "Progress",
+   "kind": "Loading",
+   "description": "A vertical progress bar: a lattice tower that turns red from the ground up while a small monster climbs it and a helicopter circles the top. At 100% it reaches the top.",
+   "docs": "Kaiju UI Progress is a plain script that registers a custom element. Load /kaiju-ui/progress.js with a script tag (not a module), then use <kaiju-progress value=\"35\"></kaiju-progress>. Set el.value (0 to 100) from your own loader; it fires input and change. Works in forms with a name.",
+   "tag": "kaiju-progress",
+   "file": "progress/progress.js",
+   "demo": "progress/",
+   "script": "/kaiju-ui/progress.js",
+   "install": "npx shadcn add finktheartist/kaiju-ui/progress",
+   "size": {
+    "w": 640,
+    "h": 613,
+    "box": [
+     0,
+     0,
+     640,
+     613
+    ],
+    "bg": "rgb(245, 241, 231)"
+   },
+   "loop": true
+  },
+  {
+   "id": "kaiju-ui/drop",
+   "set": "kaiju-ui",
+   "name": "drop",
+   "title": "File drop",
+   "kind": "Inputs",
+   "description": "A red car carries your file. Drag it from the right and a giant toad sticks out its tongue. Let go on the tongue to attach the file, or press the car to play the whole bite.",
+   "docs": "Kaiju UI File drop is a plain script that registers a custom element. Load /kaiju-ui/drop.js with a script tag (not a module), then use <kaiju-drop></kaiju-drop>. After a file has been fed, el.value is the File. Nothing is uploaded: the file stays in the page.",
+   "tag": "kaiju-drop",
+   "file": "drop/drop.js",
+   "demo": "drop/",
+   "script": "/kaiju-ui/drop.js",
+   "install": "npx shadcn add finktheartist/kaiju-ui/drop",
+   "size": {
+    "w": 640,
+    "h": 327,
+    "box": [
+     39,
+     0,
+     562,
+     327
+    ],
+    "bg": "rgb(245, 241, 231)"
+   },
+   "loop": true
+  },
+  {
+   "id": "kaiju-ui/checklist",
+   "set": "kaiju-ui",
+   "name": "checklist",
+   "title": "Checklist",
+   "kind": "Selection",
+   "description": "Four checkboxes beside an overhead model of four city blocks, with a one-eyed monster at the crossroads. Check a task and its tentacle comes down on that block; uncheck it and the block is rebuilt.",
+   "docs": "Kaiju UI Checklist is a plain script that registers a custom element. Load /kaiju-ui/checklist.js with a script tag (not a module), then use <kaiju-checklist name=\"steps\" items=\"Script|Shoot|Edit|Export\"></kaiju-checklist>. el.value is an array of the checked names; it fires change. Works in forms with a name, one entry per checked box.",
+   "tag": "kaiju-checklist",
+   "file": "checklist/checklist.js",
+   "demo": "checklist/",
+   "script": "/kaiju-ui/checklist.js",
+   "install": "npx shadcn add finktheartist/kaiju-ui/checklist",
+   "size": {
+    "w": 640,
+    "h": 327,
+    "box": [
+     39,
+     0,
+     562,
+     327
+    ],
+    "bg": "rgb(245, 241, 231)"
+   },
+   "loop": true
+  },
+  {
+   "id": "kaiju-ui/radio",
+   "set": "kaiju-ui",
+   "name": "radio",
+   "title": "Showtime",
+   "kind": "Selection",
+   "description": "A radio group of three showtimes under a cinema marquee skyline. Three spiky hatchlings sit along the rooftops; the one for the chosen showing wakes up in front of a red sun and attacks.",
+   "docs": "Kaiju UI Showtime is a plain script that registers a custom element. Load /kaiju-ui/radio.js with a script tag (not a module), then use <kaiju-radio name=\"show\" value=\"18:30\"></kaiju-radio>. Read el.value (\"14:00\", \"18:30\" or \"21:45\") and listen for change. Works in forms with a name.",
+   "tag": "kaiju-radio",
+   "file": "radio/radio.js",
+   "demo": "radio/",
+   "script": "/kaiju-ui/radio.js",
+   "install": "npx shadcn add finktheartist/kaiju-ui/radio",
+   "size": {
+    "w": 640,
+    "h": 329,
+    "box": [
+     39,
+     0,
+     562,
+     329
+    ],
+    "bg": "rgb(245, 241, 231)"
+   },
+   "loop": true
+  },
+  {
+   "id": "kaiju-ui/send",
+   "set": "kaiju-ui",
+   "name": "send",
+   "title": "Send",
+   "kind": "Buttons",
+   "description": "A hold-to-confirm button. You are in a cockpit over the city with a monster ahead in front of a red sun. Hold and you fly at it; let go early and you pull away. A full hold sends.",
+   "docs": "Kaiju UI Send is a plain script that registers a custom element. Load /kaiju-ui/send.js with a script tag (not a module), then use <kaiju-send></kaiju-send>. Hold for about 1.7 s to confirm; it then fires a send event once. Releasing early cancels and fires nothing.",
+   "tag": "kaiju-send",
+   "file": "send/send.js",
+   "demo": "send/",
+   "script": "/kaiju-ui/send.js",
+   "install": "npx shadcn add finktheartist/kaiju-ui/send",
+   "size": {
+    "w": 640,
+    "h": 330,
+    "box": [
+     39,
+     0,
+     562,
+     330
+    ],
+    "bg": "rgb(245, 241, 231)"
+   },
+   "loop": true
+  },
+  {
+   "id": "kaiju-ui/agent",
+   "set": "kaiju-ui",
+   "name": "agent",
+   "title": "Agent",
+   "kind": "Status",
+   "description": "A status display for an AI agent with eight states (idle, loading, thinking, working, writing, paused, done, error). A giant one-eyed cicada over a town acts each one out.",
+   "docs": "Kaiju UI Agent is a plain script that registers a custom element. Load /kaiju-ui/agent.js with a script tag (not a module), then use <kaiju-agent value=\"idle\"></kaiju-agent>. Set el.value to idle, loading, thinking, working, writing, paused, done or error as your agent changes state.",
+   "tag": "kaiju-agent",
+   "file": "agent/agent.js",
+   "demo": "agent/",
+   "script": "/kaiju-ui/agent.js",
+   "install": "npx shadcn add finktheartist/kaiju-ui/agent",
+   "size": {
+    "w": 640,
+    "h": 283,
+    "box": [
+     39,
+     0,
+     562,
+     283
+    ],
+    "bg": "rgb(245, 241, 231)"
+   },
+   "loop": true
+  },
+  {
+   "id": "kaiju-ui/volume",
+   "set": "kaiju-ui",
+   "name": "volume",
+   "title": "Volume",
+   "kind": "Inputs",
+   "description": "A volume slider. A monster stands over a street in front of a red sun; the louder the setting, the wider it opens its mouth and the harder the roar hits the buildings. A button plays the roar.",
+   "docs": "Kaiju UI Volume is a plain script that registers a custom element. Load /kaiju-ui/volume.js with a script tag (not a module), then use <kaiju-volume value=\"62\"></kaiju-volume>. Read el.value (0 to 100); it fires input and change. Works in forms with a name.",
+   "tag": "kaiju-volume",
+   "file": "volume/volume.js",
+   "demo": "volume/",
+   "script": "/kaiju-ui/volume.js",
+   "install": "npx shadcn add finktheartist/kaiju-ui/volume",
+   "size": {
+    "w": 640,
+    "h": 339,
+    "box": [
+     39,
+     0,
+     562,
+     339
+    ],
+    "bg": "rgb(245, 241, 231)"
+   },
+   "loop": true
+  },
+  {
+   "id": "kaiju-ui/rating",
+   "set": "kaiju-ui",
+   "name": "rating",
+   "title": "Rating",
+   "kind": "Selection",
+   "description": "A five-step rating made of paper lanterns hung under a shrine-town skyline. The ones you have given are lit red; a shaggy monster behind the rooftops reacts to the score.",
+   "docs": "Kaiju UI Rating is a plain script that registers a custom element. Load /kaiju-ui/rating.js with a script tag (not a module), then use <kaiju-rating value=\"3\"></kaiju-rating>. Read el.value (1 to 5) and listen for change. Works in forms with a name.",
+   "tag": "kaiju-rating",
+   "file": "rating/rating.js",
+   "demo": "rating/",
+   "script": "/kaiju-ui/rating.js",
+   "install": "npx shadcn add finktheartist/kaiju-ui/rating",
+   "size": {
+    "w": 640,
+    "h": 297,
+    "box": [
+     39,
+     0,
+     562,
+     297
+    ],
+    "bg": "rgb(245, 241, 231)"
+   },
+   "loop": true
+  },
+  {
+   "id": "kaiju-ui/night",
+   "set": "kaiju-ui",
+   "name": "night",
+   "title": "Night",
+   "kind": "Selection",
+   "description": "A switch. On, it is night over a shrine town: lit pagoda windows, a full moon and a giant moth with eyes on its wings. Off, it is day and the moth is gone.",
+   "docs": "Kaiju UI Night is a plain script that registers a custom element. Load /kaiju-ui/night.js with a script tag (not a module), then use <kaiju-night value=\"1\"></kaiju-night>. Read el.value (\"1\" on, \"0\" off) and listen for change. Works in forms with a name.",
+   "tag": "kaiju-night",
+   "file": "night/night.js",
+   "demo": "night/",
+   "script": "/kaiju-ui/night.js",
+   "install": "npx shadcn add finktheartist/kaiju-ui/night",
+   "size": {
+    "w": 640,
+    "h": 283,
+    "box": [
+     39,
+     0,
+     562,
+     283
+    ],
+    "bg": "rgb(245, 241, 231)"
+   },
+   "loop": true
+  },
+  {
+   "id": "kaiju-ui/takes",
+   "set": "kaiju-ui",
+   "name": "takes",
+   "title": "Takes",
+   "kind": "Inputs",
+   "description": "A number stepper from 0 to 5. Each step adds or removes one many-eyed hatchling from the rooftops, so the count is whoever is standing there.",
+   "docs": "Kaiju UI Takes is a plain script that registers a custom element. Load /kaiju-ui/takes.js with a script tag (not a module), then use <kaiju-takes value=\"3\"></kaiju-takes>. Read el.value (\"0\" to \"5\") and listen for change. Works in forms with a name.",
+   "tag": "kaiju-takes",
+   "file": "takes/takes.js",
+   "demo": "takes/",
+   "script": "/kaiju-ui/takes.js",
+   "install": "npx shadcn add finktheartist/kaiju-ui/takes",
+   "size": {
+    "w": 640,
+    "h": 283,
+    "box": [
+     39,
+     0,
+     562,
+     283
+    ],
+    "bg": "rgb(245, 241, 231)"
+   },
+   "loop": true
+  },
+  {
+   "id": "kaiju-ui/trim",
+   "set": "kaiju-ui",
+   "name": "trim",
+   "title": "Trim",
+   "kind": "Inputs",
+   "description": "A two-handled range slider on a strip of film, for trimming a 30-second clip. A sea serpent holds the start and a stone crab holds the end; move a handle and that side strikes across the bridge between them.",
+   "docs": "Kaiju UI Trim is a plain script that registers a custom element. Load /kaiju-ui/trim.js with a script tag (not a module), then use <kaiju-trim value=\"6,24\"></kaiju-trim>. el.value is \"start,end\" in seconds (0 to 30); it fires input and change. Works in forms with a name.",
+   "tag": "kaiju-trim",
+   "file": "trim/trim.js",
+   "demo": "trim/",
+   "script": "/kaiju-ui/trim.js",
+   "install": "npx shadcn add finktheartist/kaiju-ui/trim",
+   "size": {
+    "w": 640,
+    "h": 324,
+    "box": [
+     39,
+     0,
+     562,
+     324
+    ],
+    "bg": "rgb(245, 241, 231)"
+   },
+   "loop": true
+  },
+  {
+   "id": "kaiju-ui/aperture",
+   "set": "kaiju-ui",
+   "name": "aperture",
+   "title": "Aperture",
+   "kind": "Inputs",
+   "description": "A rotary dial seen from directly overhead. A monster stands in a round plaza ringed by tanks and buildings; as you turn the dial it turns with it and fires beams from its eyes, destroying one target for every stop.",
+   "docs": "Kaiju UI Aperture is a plain script that registers a custom element. Load /kaiju-ui/aperture.js with a script tag (not a module), then use <kaiju-aperture value=\"4\"></kaiju-aperture>. el.value is the f-number, one of 22 stops from 1.4 to 16; it fires input and change. Works in forms with a name.",
+   "tag": "kaiju-aperture",
+   "file": "aperture/aperture.js",
+   "demo": "aperture/",
+   "script": "/kaiju-ui/aperture.js",
+   "install": "npx shadcn add finktheartist/kaiju-ui/aperture",
+   "size": {
+    "w": 640,
+    "h": 336,
+    "box": [
+     39,
+     0,
+     562,
+     336
+    ],
+    "bg": "rgb(245, 241, 231)"
+   },
+   "loop": true
+  },
+  {
+   "id": "kaiju-ui/weather",
+   "set": "kaiju-ui",
+   "name": "weather",
+   "title": "Weather",
+   "kind": "Selection",
+   "description": "A three-way choice (clear, cloud, storm) as round enamel keys. Above them a giant owl sits in a forest town and the sky changes to match; when it moves, helicopters and fire trucks turn out and the town takes damage.",
+   "docs": "Kaiju UI Weather is a plain script that registers a custom element. Load /kaiju-ui/weather.js with a script tag (not a module), then use <kaiju-weather value=\"cloud\"></kaiju-weather>. Read el.value (\"clear\", \"cloud\" or \"storm\") and listen for change. Works in forms with a name.",
+   "tag": "kaiju-weather",
+   "file": "weather/weather.js",
+   "demo": "weather/",
+   "script": "/kaiju-ui/weather.js",
+   "install": "npx shadcn add finktheartist/kaiju-ui/weather",
+   "size": {
+    "w": 640,
+    "h": 176,
+    "box": [
+     110,
+     0,
+     420,
+     176
+    ],
+    "bg": "rgb(245, 241, 231)"
+   },
+   "loop": true
+  },
+  {
+   "id": "kaiju-ui/scrub",
+   "set": "kaiju-ui",
+   "name": "scrub",
+   "title": "Scrubber",
+   "kind": "Inputs",
+   "description": "An audio player: a play button, a waveform to scrub and the time. Above the waveform an express train runs along a viaduct with the playhead, past a giant crab straddling the line, while helicopters attack and buildings burn.",
+   "docs": "Kaiju UI Scrubber is a plain script that registers a custom element. Load /kaiju-ui/scrub.js with a script tag (not a module), then use <kaiju-scrub src=\"track.mp3\"></kaiju-scrub>. With no src it plays its own 14-second track. el.value is the position in seconds; it fires input and change.",
+   "tag": "kaiju-scrub",
+   "file": "scrub/scrub.js",
+   "demo": "scrub/",
+   "script": "/kaiju-ui/scrub.js",
+   "install": "npx shadcn add finktheartist/kaiju-ui/scrub",
+   "size": {
+    "w": 640,
+    "h": 162,
+    "box": [
+     39,
+     0,
+     562,
+     162
+    ],
+    "bg": "rgb(245, 241, 231)"
+   },
+   "loop": true
+  },
   {
    "id": "hangtag-ui/button",
    "set": "hangtag-ui",

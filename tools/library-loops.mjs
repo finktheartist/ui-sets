@@ -31,12 +31,121 @@ async function drag(p, sel, from, to, ms, n = 0) { // from/to are fractions acro
 async function type(p, sel, text, gap = 110) { await click(p, sel); await p.keyboard.type(text, { delay: gap }); }
 async function keys(p, sel, key, n, gap) { await p.locator(sel).first().focus(); for (let i = 0; i < n; i++) { await p.keyboard.press(key); await wait(p, gap); } }
 const call = (p, js, arg) => p.evaluate(js, arg);
+async function sweep(p, at, a, z, ms) { // move along at(v) -> [x, y] as v goes from a to z, in ms by the clock (a heavy page cannot stretch it)
+  for (const t0 = Date.now(); ;) { const u = Math.min(1, (Date.now() - t0) / ms); await p.mouse.move(...at(a + (z - a) * u)); if (u === 1) break; await wait(p, 12); }
+}
+const rest = async (p) => { const v = p.viewportSize(); await p.mouse.move(v.width - 4, v.height - 4, { steps: 6 }); }; // the pointer leaves the control, so the loop does not end on a hover state
+async function taps(p, sel, order, gap, tail = gap) { for (const [k, n] of order.entries()) { await click(p, sel, n); if (k < order.length - 1) await wait(p, gap); } await rest(p); await wait(p, tail); } // click each in turn
+// Press one of the control's buttons and slide off it before letting go. Nothing is clicked, but the mouse has now focused
+// something, as it has in any real session, so a drag that follows does not draw the keyboard focus ring round its track.
+// For a control whose scene keeps burning for longer than a loop lasts: play the cycle twice and keep the second pass, so the
+// smoke one pass leaves behind is there at both ends of the loop and it does not vanish at the seam.
+const twice = (cycle) => async (p) => { await cycle(p); const t = Date.now() / 1000; await cycle(p); return t; };
+async function prime(p, sel) { const [x, y] = await center(p, sel); await p.mouse.move(x, y); await p.mouse.down(); await p.mouse.move(8, 8); await p.mouse.up(); }
 async function feed(p, js, ms) { // drive a progress control from 0 to 1 over ms, through its own set()
   const steps = Math.round(ms / 50); for (let i = 0; i <= steps; i++) { await p.evaluate(([j, v]) => new Function('v', j)(v), [js, i / steps]); await wait(p, 50); }
 }
 
+// The Fellowship's mechanisms read the pointer in their own stage units (420 by 228, origin in the middle): this gives the
+// page point for a stage point, so a drag can follow a wheel or a rail exactly.
+async function stage(p, tag) {
+  const b = await p.evaluate((t) => { const el = document.querySelector(t), c = (el.shadowRoot || el).querySelector('canvas').getBoundingClientRect(); return [c.left, c.top, c.width, c.height]; }, tag);
+  return (x, y) => [b[0] + (x + 210) / 420 * b[2], b[1] + (y + 114) / 228 * b[3]];
+}
+async function path(p, at, stops, ms = 900, hold = 350) { // press at the first stop, travel through the rest, let go
+  await p.mouse.move(...at(stops[0]), { steps: 8 }); await p.mouse.down();
+  for (let i = 1; i < stops.length; i++) { await sweep(p, at, stops[i - 1], stops[i], ms * Math.max(0.5, Math.abs(stops[i] - stops[i - 1]))); await wait(p, hold); }
+  await p.mouse.up();
+}
+
 // what each control's loop does, after a short beat at rest
 const PLAY = {
+  // The Fellowship: film props worked with the mouse; each loop ends in the state it began in
+  'fellowship-ui/council': async (p) => { // three pledges, then the table is cleared
+    const [x, y] = await center(p, 'fellowship-council'); await p.mouse.move(x, y, { steps: 8 });
+    for (let i = 0; i < 3; i++) { await p.mouse.down(); await p.mouse.up(); await wait(p, 2100); }
+    await rest(p); await call(p, () => document.querySelector('fellowship-council').reset()); await wait(p, 1300);
+  },
+  'fellowship-ui/eye': async (p) => { const [x, y] = await center(p, 'fellowship-eye'); await p.mouse.move(x, y, { steps: 8 }); for (let i = 0; i < 9; i++) { await p.mouse.down(); await p.mouse.up(); await wait(p, i === 8 ? 900 : 800); } await rest(p); await wait(p, 400); },
+  'fellowship-ui/ring': async (p) => { // one pass from empty to closed; the kept part starts at empty
+    await call(p, () => { const r = document.querySelector('fellowship-ring'); r.setAttribute('duration', '3.6'); r.value = 0; }); await wait(p, 500);
+    const t = Date.now() / 1000; await wait(p, 350); await click(p, 'fellowship-ring button'); await rest(p); await wait(p, 5400); return t;
+  },
+  'fellowship-ui/gate': async (p) => { await press(p, 'fellowship-gate button', 1450); await rest(p); await wait(p, 2600); await click(p, 'fellowship-gate button'); await rest(p); await wait(p, 2200); },
+  'fellowship-ui/door': async (p) => { await click(p, 'fellowship-door button'); await rest(p); await wait(p, 1900); await click(p, 'fellowship-door button'); await rest(p); await wait(p, 1900); },
+  'fellowship-ui/sword': async (p) => { await click(p, 'fellowship-sword button'); await rest(p); await wait(p, 2600); await click(p, 'fellowship-sword button'); await rest(p); await wait(p, 2000); },
+  'fellowship-ui/glass': async (p) => { // it turns the whole page to day; in a card that is a pale box flashing in a dark grid, so here the page stays as it was
+    await p.addStyleTag({ content: ':root.day { --ground: #0f1113 !important; --ink: #f7e6cb !important; --gold: #dfbd84 !important; --fine: #cebea7 !important; --rule: #504633 !important; --faint: #39352e !important; color-scheme: dark !important }' });
+    await click(p, 'fellowship-glass button'); await rest(p); await wait(p, 2600); await click(p, 'fellowship-glass button'); await rest(p); await wait(p, 2000);
+  },
+  'fellowship-ui/bread': async (p) => { await taps(p, 'fellowship-bread button', [1, 3, 0, 0, 3, 1], 900, 1200); },
+  'fellowship-ui/pool': async (p) => { const [, , b] = await center(p, 'fellowship-pool button'), at = (f) => [b.x + b.width * f, b.y + b.height / 2]; await path(p, at, [0.5, 0.86, 0.14, 0.5], 1700, 450); await rest(p); await wait(p, 500); },
+  'fellowship-ui/moth': async (p) => { await press(p, 'fellowship-moth button', 1150); await rest(p); await wait(p, 2400); await click(p, 'fellowship-moth button'); await rest(p); await wait(p, 1900); },
+  'fellowship-ui/dam': async (p) => { // pull the ring up and let go, watch it break, then Undo
+    const [, , b] = await center(p, 'fellowship-dam button'), at = (f) => [b.x + b.width / 2, b.y + b.height * f];
+    await path(p, at, [0.2, -0.25], 900, 250); await rest(p); await wait(p, 3200); await click(p, 'fellowship-dam .undo'); await rest(p); await wait(p, 2400);
+  },
+  'fellowship-ui/bell': async (p) => { await click(p, 'fellowship-bell button'); await rest(p); await wait(p, 1500); await click(p, 'fellowship-bell button'); await rest(p); await wait(p, 2300); },
+  'fellowship-ui/reveal': async (p) => { await press(p, 'fellowship-reveal button', 1900); await rest(p); await wait(p, 1300); },
+  'fellowship-ui/type': async (p) => { await taps(p, 'fellowship-type button', [2, 0, 1], 1200); },
+  'fellowship-ui/refresh': async (p) => { await click(p, 'fellowship-refresh button'); await rest(p); await wait(p, 3600); },
+  'fellowship-ui/timer': async (p) => { const st = await stage(p, 'fellowship-timer'), at = (a) => st(72 * Math.sin(a * 2 * Math.PI), -72 * Math.cos(a * 2 * Math.PI)); await path(p, at, [5 / 12, 10 / 12, 2 / 12, 5 / 12], 2600, 400); await rest(p); await wait(p, 500); },
+  'fellowship-ui/music': async (p) => { const st = await stage(p, 'fellowship-music'), at = (v) => st((v / 30 - 0.5) * 264, 0); await path(p, at, [12, 25, 4, 12], 90, 400); await rest(p); await wait(p, 500); },
+  'fellowship-ui/stereo': async (p) => { const st = await stage(p, 'fellowship-stereo'), at = (x) => st(x, 0); await path(p, at, [0, 92, -92, 0], 9, 500); await rest(p); await wait(p, 500); },
+  'fellowship-ui/rain': async (p) => { // raise the sluice, drop it, and put it back where it was
+    const v = await call(p, () => Number(document.querySelector('fellowship-rain').value) / 100), st = await stage(p, 'fellowship-rain'), at = (f) => st(0, 52 - 96 * f);
+    await path(p, at, [v, 0.96, 0.08, v], 1500, 700); await rest(p); await wait(p, 500);
+  },
+  'fellowship-ui/send': async (p) => { const [, , b] = await center(p, 'fellowship-send button'); await p.mouse.move(b.x + b.width * 0.14, b.y + b.height / 2, { steps: 8 }); await p.mouse.down(); await p.mouse.up(); await rest(p); await wait(p, 4800); }, // the beacons burn down by themselves
+  'fellowship-ui/focus': async (p) => { await click(p, 'fellowship-focus button'); await rest(p); await wait(p, 2000); await click(p, 'fellowship-focus button'); await rest(p); await wait(p, 1500); },
+  'fellowship-ui/lock': async (p) => { await click(p, 'fellowship-lock button'); await rest(p); await wait(p, 1700); await click(p, 'fellowship-lock button'); await rest(p); await wait(p, 1600); },
+  'fellowship-ui/archive': async (p) => { await drag(p, 'fellowship-archive button', 0.18, 0.9, 800); await rest(p); await wait(p, 1700); await click(p, 'fellowship-archive button'); await rest(p); await wait(p, 1800); },
+  'fellowship-ui/ward': async (p) => { await click(p, 'fellowship-ward button'); await rest(p); await wait(p, 2200); await click(p, 'fellowship-ward button'); await rest(p); await wait(p, 1700); },
+  'fellowship-ui/gallop': async (p) => { // along the rail: flat out, down to a walk, and back to where it was
+    const v = await call(p, () => Number(document.querySelector('fellowship-gallop').value) / 6), st = await stage(p, 'fellowship-gallop'), at = (f) => st((f - 0.5) * 219, 73);
+    await path(p, at, [v, 1, 0, v], 1300, 1300); await rest(p); await wait(p, 600);
+  },
+  'fellowship-ui/furnace': async (p) => { await press(p, 'fellowship-furnace button', 1500); await rest(p); await wait(p, 2800); await click(p, 'fellowship-furnace button'); await rest(p); await wait(p, 1600); },
+  'fellowship-ui/rally': async (p) => { await click(p, 'fellowship-rally button'); await rest(p); await wait(p, 3800); await click(p, 'fellowship-rally button'); await rest(p); await wait(p, 2400); },
+
+  // Kaiju UI: miniature monster scenes, worked with the mouse and the keyboard; each loop ends in the state it began in,
+  // and the ones that leave a town burning are made with twice()
+  'kaiju-ui/password': async (p) => { await type(p, 'kaiju-password input', 'harbor-Crab#42', 170); await wait(p, 2300); await p.keyboard.press('Control+a'); await p.keyboard.press('Backspace'); await p.mouse.click(8, 8); await rest(p); await wait(p, 1700); },
+  'kaiju-ui/accordion': async (p) => { await taps(p, 'kaiju-accordion button', [0, 2, 1], 1900); },
+  'kaiju-ui/progress': async (p) => { // drag the level down the tower, all the way up, and back to where it was
+    const b = await p.locator('kaiju-progress').boundingBox(), at = (v) => [b.x + b.width * 0.3, b.y + b.height * (603 - 5.67 * v) / 640];
+    await prime(p, 'kaiju-progress .start'); await p.mouse.move(...at(35), { steps: 8 }); await p.mouse.down();
+    await sweep(p, at, 35, 6, 700); await wait(p, 250); await sweep(p, at, 6, 100, 2600); await wait(p, 1500); await sweep(p, at, 100, 35, 900); await p.mouse.up(); await rest(p); await wait(p, 500);
+  },
+  'kaiju-ui/drop': async (p) => { // drag the red car along the tongue into the mouth and let go
+    const [x0, y0] = await center(p, 'kaiju-drop .haul'), e = await p.locator('kaiju-drop').boundingBox(), x1 = e.x + e.width * 0.59, y1 = e.y + e.height * 0.71;
+    await p.mouse.move(x0, y0, { steps: 8 }); await p.mouse.down(); await sweep(p, (u) => [x0 + (x1 - x0) * u, y0 + (y1 - y0) * u], 0, 1, 1500); await wait(p, 450); await p.mouse.up(); await rest(p); await wait(p, 3000);
+  },
+  'kaiju-ui/checklist': async (p) => { await taps(p, 'kaiju-checklist label', [1, 2], 1500, 2000); await taps(p, 'kaiju-checklist label', [1, 2], 1100, 1400); },
+  'kaiju-ui/radio': async (p) => { await taps(p, 'kaiju-radio label', [2, 0, 1], 1900); },
+  'kaiju-ui/send': async (p) => { await press(p, 'kaiju-send button', 2000); await wait(p, 300); await rest(p); await wait(p, 3000); },
+  'kaiju-ui/agent': twice(async (p) => { for (const [s, ms] of [['thinking', 1400], ['working', 1500], ['writing', 1500], ['done', 1500], ['idle', 1200]]) { await p.locator('kaiju-agent select').selectOption(s); await wait(p, ms); } }),
+  'kaiju-ui/volume': twice(async (p) => { // one long drag: up to full, down low, and back
+    const b = await p.locator('kaiju-volume input').boundingBox(), at = (f) => [b.x + b.width * f, b.y + b.height / 2];
+    await p.mouse.move(...at(0.62), { steps: 8 }); await p.mouse.down(); await sweep(p, at, 0.62, 0.97, 900); await wait(p, 1100); await sweep(p, at, 0.97, 0.2, 1200); await wait(p, 800); await sweep(p, at, 0.2, 0.62, 800); await p.mouse.up(); await rest(p); await wait(p, 900);
+  }),
+  'kaiju-ui/rating': twice(async (p) => { await taps(p, 'kaiju-rating label', [4, 1, 2], 1800); }),
+  'kaiju-ui/night': twice(async (p) => { await taps(p, 'kaiju-night button', [0, 0], 2600, 2800); }),
+  'kaiju-ui/takes': twice(async (p) => { await taps(p, 'kaiju-takes .more', [0, 0], 1250, 900); await taps(p, 'kaiju-takes .less', [0, 0], 1250); }),
+  'kaiju-ui/trim': async (p) => { // pull the start handle in, then the end handle, and put both back
+    const b = await p.locator('kaiju-trim .strip').boundingBox(), at = (v) => [b.x + b.width * (v / 30 * 328 + 12) / 352, b.y + b.height / 2];
+    const pull = async (a, z, ms) => { await p.mouse.move(...at(a), { steps: 8 }); await p.mouse.down(); await sweep(p, at, a, z, ms); await p.mouse.up(); };
+    await pull(6, 13, 800); await wait(p, 800); await pull(24, 17, 800); await wait(p, 900); await pull(13, 6, 650); await wait(p, 350); await pull(17, 24, 650); await rest(p); await wait(p, 900);
+  },
+  'kaiju-ui/aperture': async (p) => { // turn the dial seven stops round the plaza (it starts on the tenth of 22), then back
+    const b = await p.locator('kaiju-aperture .dial').boundingBox(), at = (i) => { const a = (i * 15 - 157.5) * Math.PI / 180; return [b.x + b.width / 2 + b.width * 0.36 * Math.sin(a), b.y + b.height / 2 - b.width * 0.36 * Math.cos(a)]; };
+    await prime(p, 'kaiju-aperture .keys button'); await p.mouse.move(...at(9), { steps: 8 }); await p.mouse.down(); await sweep(p, at, 9, 16, 2600); await wait(p, 1400); await sweep(p, at, 16, 9, 1400); await p.mouse.up(); await rest(p); await wait(p, 900);
+  },
+  'kaiju-ui/weather': twice(async (p) => { await taps(p, 'kaiju-weather label', [2, 0, 1], 2000); }),
+  'kaiju-ui/scrub': twice(async (p) => { // take the train by its playhead: up the line, back down it, and home (the track is 14.25 s long)
+    const r = await p.locator('kaiju-scrub .rail').boundingBox(), i = await p.locator('kaiju-scrub input').boundingBox(), at = (s) => [r.x + r.width * s / 14.25, i.y + i.height * 0.6];
+    await prime(p, 'kaiju-scrub .go'); await p.mouse.move(...at(7.6), { steps: 8 }); await p.mouse.down(); await sweep(p, at, 7.6, 13, 1500); await wait(p, 400); await sweep(p, at, 13, 1.5, 2200); await wait(p, 400); await sweep(p, at, 1.5, 7.6, 1200); await p.mouse.up(); await rest(p); await wait(p, 900);
+  }),
   'hangtag-ui/button': async (p) => { await click(p, 'hangtag-button'); await wait(p, 3000); },
   'hangtag-ui/toggle': async (p) => { await click(p, 'hangtag-toggle'); await wait(p, 1500); await click(p, 'hangtag-toggle'); await wait(p, 1200); },
   'hangtag-ui/slider': async (p) => { await drag(p, 'hangtag-slider', 0.68, 0.96, 750); await wait(p, 900); await drag(p, 'hangtag-slider', 0.96, 0.3, 650); await wait(p, 900); },
@@ -182,14 +291,18 @@ for (const c of data.components) {
   await page.goto(`${BASE}_sets/${c.set}/${c.demo}?embed=1`, { waitUntil: 'load' });
   await page.waitForTimeout(1500);
   await page.mouse.move(w - 4, h - 4);
+  // The Fellowship's encounters focus themselves in code when pressed, which on a fresh page draws the keyboard ring for a mouse press
+  // too. Nobody mid-session sees that, so the loops are recorded without it.
+  if (c.set === 'fellowship-ui') await page.addStyleTag({ content: 'button:focus-visible { outline: none !important }' });
   // record: the screencast sends a frame whenever the page changes; each frame is held until the next one
   const cdp = await page.context().newCDPSession(page), frames = [];
   cdp.on('Page.screencastFrame', async (f) => { frames.push({ t: f.metadata.timestamp, data: f.data }); cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {}); });
   await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: w * 2, maxHeight: h * 2, everyNthFrame: 1 });
   await page.waitForTimeout(600);
-  try { await PLAY[c.id](page); } catch (e) { console.log(c.id, 'FAILED:', e.message.split('\n')[0]); await page.close(); continue; }
+  let from; try { from = await PLAY[c.id](page); } catch (e) { console.log(c.id, 'FAILED:', e.message.split('\n')[0]); await page.close(); continue; }
   const tEnd = Date.now() / 1000;
   await cdp.send('Page.stopScreencast');
+  if (from) { const k = frames.findIndex((f) => f.t >= from); if (k > 0) frames.splice(0, k); } // a script made with twice() returns when its second pass began: only that pass is kept
   await page.close();
   if (frames.length < 2) { console.log(c.id, 'no frames'); continue; }
   const dir = join(tmpdir(), `loop-${c.set}-${c.name}`); rmSync(dir, { recursive: true, force: true }); mkdirSync(dir);

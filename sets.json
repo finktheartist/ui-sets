@@ -1,6 +1,40 @@
 {
   "sets": [
     {
+      "id": "fellowship-ui",
+      "name": "The Fellowship",
+      "tagline": "The nine-step stepper is nine people around a table, and each one says a line out loud. The loader is a gold ring whose lettering catches fire, and hold to confirm opens a gate of runes. Twenty-seven ordinary controls, each built as a prop from a fantasy film.",
+      "count": 27,
+      "made": "Blender-rendered props and generated paintings, lit again in the browser",
+      "url": "https://fellowship-ui.vercel.app",
+      "repo": "finktheartist/fellowship-ui",
+      "status": "live",
+      "paper": "#0f1113",
+      "demos": [
+        { "name": "Council", "path": "council/", "height": [608, 330] },
+        { "name": "Ring", "path": "ring/", "height": [320, 180] },
+        { "name": "Moon Gate", "path": "gate/", "height": [384, 265] },
+        { "name": "Eye", "path": "eye/", "height": [520, 330] }
+      ]
+    },
+    {
+      "id": "kaiju-ui",
+      "name": "Kaiju UI",
+      "tagline": "The password field is a pair of blast doors with a monster behind them, the progress bar is a tower being climbed, and the dial burns a ring of tanks one stop at a time. Sixteen ordinary controls, each staged as a scene from a monster movie shot on miniatures.",
+      "count": 16,
+      "made": "Blender-rendered monsters over generated miniature plates, drawn on canvas",
+      "url": "https://kaiju-ui.vercel.app",
+      "repo": "finktheartist/kaiju-ui",
+      "status": "live",
+      "paper": "#f5f1e7",
+      "demos": [
+        { "name": "Password", "path": "password/", "height": [336, 202] },
+        { "name": "Aperture", "path": "aperture/", "height": [336, 202] },
+        { "name": "Progress", "path": "progress/", "height": [614, 370] },
+        { "name": "File drop", "path": "drop/", "height": [328, 197] }
+      ]
+    },
+    {
       "id": "hangtag-ui",
       "name": "Hangtag UI",
       "tagline": "Pull a hangtag down until its cord lock clicks, slam a quick-release buckle shut, or get a notification sealed in an inflated polybag. Eight controls made of streetwear hardware, each with the recorded sound of the thing it is made of.",
