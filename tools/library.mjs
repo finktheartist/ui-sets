@@ -6,16 +6,16 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
 const KIND = {
   // what a control is for, which is how the library is filtered
-  Buttons: ['button', 'launch', 'hoard', 'raven', 'plunger', 'drain', 'bumper', 'hold', 'copy', 'send', 'moth', 'dam', 'furnace', 'gate', 'reveal', 'refresh', 'archive'],
-  Inputs: ['input', 'slider', 'dial', 'keep', 'stepper', 'signature', 'cd-dial', 'eq', 'dropzone', 'password', 'drop', 'volume', 'takes', 'trim', 'aperture', 'scrub', 'council', 'bread', 'pool', 'timer', 'music', 'stereo', 'rain', 'gallop'],
-  Selection: ['toggle', 'checkbox', 'radio', 'rating', 'lock', 'mode', 'checklist', 'targets', 'matrix', 'night', 'weather', 'door', 'sword', 'glass', 'bell', 'type', 'focus', 'ward', 'rally'],
+  Buttons: ['button', 'launch', 'hoard', 'raven', 'plunger', 'drain', 'bumper', 'hold', 'copy', 'send', 'moth', 'dam', 'furnace', 'gate', 'reveal', 'refresh', 'archive', 'delete'],
+  Inputs: ['input', 'slider', 'dial', 'keep', 'stepper', 'signature', 'cd-dial', 'eq', 'dropzone', 'password', 'drop', 'volume', 'takes', 'trim', 'aperture', 'scrub', 'council', 'bread', 'pool', 'timer', 'music', 'stereo', 'rain', 'gallop', 'search'],
+  Selection: ['toggle', 'checkbox', 'radio', 'rating', 'lock', 'mode', 'checklist', 'targets', 'matrix', 'night', 'weather', 'door', 'sword', 'glass', 'bell', 'type', 'focus', 'ward', 'rally', 'switch'],
   Navigation: ['tabs', 'accordion'],
   Loading: ['progress', 'loading', 'round', 'sigil', 'meter', 'ring'],
   Feedback: ['toast', 'tooltip', 'alert'],
   Status: ['agent', 'sage', 'thinking', 'agent-status', 'eye'],
 };
 const kindOf = (name) => Object.keys(KIND).find((k) => KIND[k].includes(name)) || 'Other';
-const PREFIX = { 'fellowship-ui': 'The Fellowship: ', 'kaiju-ui': 'Kaiju UI ', 'hangtag-ui': 'Hangtag ', 'aura-clash-ui': 'Aura Clash ', 'sakuga-vfx': 'Sakuga ', 'rubber-hose-ui': 'Rubber Hose ', 'cockpit-ui': 'Cockpit UI ', 'pinball-ui': 'Pinball UI ', 'zen-sand-ui': 'Zen Sand ', 'paradise-os-ui': 'Paradise OS ', 'fruit-studio-ui': 'Fruit Studio ' };
+const PREFIX = { 'fishbowl-ui': 'Fishbowl UI: ', 'fellowship-ui': 'The Fellowship: ', 'kaiju-ui': 'Kaiju UI ', 'hangtag-ui': 'Hangtag ', 'aura-clash-ui': 'Aura Clash ', 'sakuga-vfx': 'Sakuga ', 'rubber-hose-ui': 'Rubber Hose ', 'cockpit-ui': 'Cockpit UI ', 'pinball-ui': 'Pinball UI ', 'zen-sand-ui': 'Zen Sand ', 'paradise-os-ui': 'Paradise OS ', 'fruit-studio-ui': 'Fruit Studio ' };
 
 const sets = JSON.parse(readFileSync('sets.json', 'utf8')).sets.filter((s) => s.status === 'live');
 const sizes = existsSync('library/sizes.json') ? JSON.parse(readFileSync('library/sizes.json', 'utf8')) : {};

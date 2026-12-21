@@ -1,6 +1,23 @@
 {
   "sets": [
     {
+      "id": "fishbowl-ui",
+      "name": "Fishbowl UI",
+      "tagline": "The switch has a goldfish for a thumb, the slider scrapes algae off the glass, and hold to delete drains the tank while the fish looks at you. Nine ordinary controls, each one a glass tank with live fish in it.",
+      "count": 9,
+      "made": "WebGL glass, water and fish in real time, with generated sound",
+      "url": "https://fishbowl-ui.vercel.app",
+      "repo": "finktheartist/fishbowl-ui",
+      "status": "live",
+      "paper": "#d5dad8",
+      "demos": [
+        { "name": "Stepper", "path": "stepper/", "height": 460 },
+        { "name": "Slider", "path": "slider/", "height": 220 },
+        { "name": "Tabs", "path": "tabs/", "height": 275 },
+        { "name": "Delete", "path": "delete/", "height": 256 }
+      ]
+    },
+    {
       "id": "fellowship-ui",
       "name": "The Fellowship",
       "tagline": "The nine-step stepper is nine people around a table, and each one says a line out loud. The loader is a gold ring whose lettering catches fire, and hold to confirm opens a gate of runes. Twenty-seven ordinary controls, each built as a prop from a fantasy film.",

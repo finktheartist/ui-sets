@@ -60,6 +60,18 @@ async function path(p, at, stops, ms = 900, hold = 350) { // press at the first 
 
 // what each control's loop does, after a short beat at rest
 const PLAY = {
+  // Fishbowl UI: glass tanks with live fish. Each ends in the state it began in, except the progress bowl, which ends full.
+  // The switch works the lights on its own page, which in a card is a whole tile flashing dark, so here it is a plain switch.
+  'fishbowl-ui/switch': async (p) => { await call(p, () => document.querySelector('fishbowl-switch').removeAttribute('lights')); await click(p, 'fishbowl-switch button'); await rest(p); await wait(p, 2200); await click(p, 'fishbowl-switch button'); await rest(p); await wait(p, 2200); },
+  'fishbowl-ui/stepper': async (p) => { for (let i = 0; i < 2; i++) { await click(p, 'fishbowl-stepper button', 1); await wait(p, 1300); } await wait(p, 700); for (let i = 0; i < 2; i++) { await click(p, 'fishbowl-stepper button', 0); await wait(p, 1700); } await rest(p); await wait(p, 600); },
+  'fishbowl-ui/slider': async (p) => { await drag(p, 'fishbowl-slider input', .64, .95, 1100); await wait(p, 700); await drag(p, 'fishbowl-slider input', .95, .15, 1500); await wait(p, 900); await drag(p, 'fishbowl-slider input', .15, .64, 1100); await rest(p); await wait(p, 900); },
+  'fishbowl-ui/search': async (p) => { await type(p, 'fishbowl-search input', 'goldfish food', 130); await wait(p, 700); await p.keyboard.press('Enter'); await wait(p, 2300); await p.keyboard.press('Control+a'); await p.keyboard.press('Backspace'); await p.mouse.click(8, 8); await rest(p); await wait(p, 1000); },
+  'fishbowl-ui/tabs': async (p) => { await taps(p, 'fishbowl-tabs [role=tab]', [1, 2, 0], 2000); },
+  'fishbowl-ui/checkbox': async (p) => { await taps(p, 'fishbowl-checkbox input', [1, 2], 1500, 1900); await taps(p, 'fishbowl-checkbox input', [1, 2], 1000, 1900); },
+  'fishbowl-ui/button': async (p) => { await click(p, 'fishbowl-button button'); await rest(p); await wait(p, 5200); },
+  'fishbowl-ui/progress': async (p) => { await feed(p, "document.querySelector('fishbowl-progress').value = v * 100", 4600); await wait(p, 2200); },
+  'fishbowl-ui/delete': async (p) => { await press(p, 'fishbowl-delete .main', 1700); await rest(p); await wait(p, 2600); },
+
   // The Fellowship: film props worked with the mouse; each loop ends in the state it began in
   'fellowship-ui/council': async (p) => { // three pledges, then the table is cleared
     const [x, y] = await center(p, 'fellowship-council'); await p.mouse.move(x, y, { steps: 8 });

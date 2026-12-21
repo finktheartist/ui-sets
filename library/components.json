@@ -1,6 +1,15 @@
 {
  "sets": [
   {
+   "id": "fishbowl-ui",
+   "name": "Fishbowl UI",
+   "url": "https://fishbowl-ui.vercel.app",
+   "repo": "finktheartist/fishbowl-ui",
+   "paper": "#d5dad8",
+   "made": "WebGL glass, water and fish in real time, with generated sound",
+   "tagline": "The switch has a goldfish for a thumb, the slider scrapes algae off the glass, and hold to delete drains the tank while the fish looks at you. Nine ordinary controls, each one a glass tank with live fish in it."
+  },
+  {
    "id": "fellowship-ui",
    "name": "The Fellowship",
    "url": "https://fellowship-ui.vercel.app",
@@ -110,6 +119,240 @@
   }
  ],
  "components": [
+  {
+   "id": "fishbowl-ui/switch",
+   "set": "fishbowl-ui",
+   "name": "switch",
+   "title": "Switch",
+   "kind": "Selection",
+   "description": "An on/off switch. The goldfish is the thumb, and it swims to the side you picked. Add lights and it turns day into night for the whole page.",
+   "docs": "Switch is a plain script that registers a custom element. Load /fishbowl-ui/switch.js with a script tag (not a module), then use <fishbowl-switch name=\"notify\" label=\"Notifications\" checked></fishbowl-switch>. Read el.checked and listen for change. With a name it is sent in a form like a checkbox. Add the lights attribute only if it should switch the page between day and night.",
+   "tag": "fishbowl-switch",
+   "file": "switch/switch.js",
+   "demo": "switch/",
+   "script": "/fishbowl-ui/switch.js",
+   "install": "npx shadcn add finktheartist/fishbowl-ui/switch",
+   "size": {
+    "w": 640,
+    "h": 272,
+    "box": [
+     200,
+     33,
+     240,
+     206
+    ],
+    "bg": "color(srgb 0.835294 0.854902 0.847059)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fishbowl-ui/stepper",
+   "set": "fishbowl-ui",
+   "name": "stepper",
+   "title": "Stepper",
+   "kind": "Inputs",
+   "description": "A number from 0 to 6, counted in goldfish. Plus drops one in. Minus sends down a net.",
+   "docs": "Stepper is a plain script that registers a custom element. Load /fishbowl-ui/stepper.js with a script tag (not a module), then use <fishbowl-stepper name=\"guests\" value=\"3\" unit=\"guests\" unit-one=\"guest\" label=\"How many guests\"></fishbowl-stepper>. Read el.value (a number) and listen for change. min and max stay within 0 to 6. Set unit and unit-one to change the word beside the number. It works in a form with a name.",
+   "tag": "fishbowl-stepper",
+   "file": "stepper/stepper.js",
+   "demo": "stepper/",
+   "script": "/fishbowl-ui/stepper.js",
+   "install": "npx shadcn add finktheartist/fishbowl-ui/stepper",
+   "size": {
+    "w": 640,
+    "h": 458,
+    "box": [
+     82,
+     44,
+     477,
+     410
+    ],
+    "bg": "color(srgb 0.835294 0.854902 0.847059)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fishbowl-ui/slider",
+   "set": "fishbowl-ui",
+   "name": "slider",
+   "title": "Slider",
+   "kind": "Inputs",
+   "description": "A slider. The thumb is a magnet scraper: the glass behind it is clean, and algae grows back in front of it.",
+   "docs": "Slider is a plain script that registers a custom element. Load /fishbowl-ui/slider.js with a script tag (not a module), then use <fishbowl-slider name=\"volume\" value=\"64\" label=\"Volume\"></fishbowl-slider>. Read el.value (a number). input fires while it moves and change when it is let go. It takes min, max and step, and works in a form with a name.",
+   "tag": "fishbowl-slider",
+   "file": "slider/slider.js",
+   "demo": "slider/",
+   "script": "/fishbowl-ui/slider.js",
+   "install": "npx shadcn add finktheartist/fishbowl-ui/slider",
+   "size": {
+    "w": 640,
+    "h": 268,
+    "box": [
+     112,
+     0,
+     416,
+     268
+    ],
+    "bg": "color(srgb 0.835294 0.854902 0.847059)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fishbowl-ui/search",
+   "set": "fishbowl-ui",
+   "name": "search",
+   "title": "Search",
+   "kind": "Inputs",
+   "description": "A search field full of water. The goldfish follows your cursor and reads along, then does a lap when you press Enter.",
+   "docs": "Search is a plain script that registers a custom element. Load /fishbowl-ui/search.js with a script tag (not a module), then use <fishbowl-search name=\"q\" placeholder=\"Search\" label=\"Search the site\"></fishbowl-search>. Read el.value (a string). input fires on every letter and search fires on Enter; do the searching there. Enter does not submit a form.",
+   "tag": "fishbowl-search",
+   "file": "search/search.js",
+   "demo": "search/",
+   "script": "/fishbowl-ui/search.js",
+   "install": "npx shadcn add finktheartist/fishbowl-ui/search",
+   "size": {
+    "w": 640,
+    "h": 269,
+    "box": [
+     104,
+     0,
+     432,
+     269
+    ],
+    "bg": "color(srgb 0.835294 0.854902 0.847059)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fishbowl-ui/tabs",
+   "set": "fishbowl-ui",
+   "name": "tabs",
+   "title": "Tabs",
+   "kind": "Navigation",
+   "description": "Two or three tabs with a bowl over each and one goldfish between them. It leaps to the tab you pick.",
+   "docs": "Tabs is a plain script that registers a custom element. Load /fishbowl-ui/tabs.js with a script tag (not a module), then use <fishbowl-tabs tabs=\"Day,Week,Month\" label=\"Range\"></fishbowl-tabs>. List two or three names in the tabs attribute, separated by commas. Read el.value (counted from 0) or el.label, listen for change, and show the matching panel yourself.",
+   "tag": "fishbowl-tabs",
+   "file": "tabs/tabs.js",
+   "demo": "tabs/",
+   "script": "/fishbowl-ui/tabs.js",
+   "install": "npx shadcn add finktheartist/fishbowl-ui/tabs",
+   "size": {
+    "w": 640,
+    "h": 323,
+    "box": [
+     95,
+     0,
+     450,
+     323
+    ],
+    "bg": "color(srgb 0.835294 0.854902 0.847059)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fishbowl-ui/checkbox",
+   "set": "fishbowl-ui",
+   "name": "checkbox",
+   "title": "Checkbox",
+   "kind": "Selection",
+   "description": "A checkbox. A ball of moss sits on the bottom of a glass cube, and floats up in bubbles when you tick it.",
+   "docs": "Checkbox is a plain script that registers a custom element. Load /fishbowl-ui/checkbox.js with a script tag (not a module), then use <fishbowl-checkbox name=\"water\" checked>Change a third of the water</fishbowl-checkbox>. Put the label text inside the element. Read el.checked and listen for change. With a name it is sent in a form like a checkbox.",
+   "tag": "fishbowl-checkbox",
+   "file": "checkbox/checkbox.js",
+   "demo": "checkbox/",
+   "script": "/fishbowl-ui/checkbox.js",
+   "install": "npx shadcn add finktheartist/fishbowl-ui/checkbox",
+   "size": {
+    "w": 640,
+    "h": 336,
+    "box": [
+     24,
+     14,
+     359,
+     309
+    ],
+    "bg": "color(srgb 0.835294 0.854902 0.847059)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fishbowl-ui/button",
+   "set": "fishbowl-ui",
+   "name": "button",
+   "title": "Button",
+   "kind": "Buttons",
+   "description": "A button that is busy while two goldfish eat. Press it and food falls in where you pressed. Set busy and the food keeps coming.",
+   "docs": "Button is a plain script that registers a custom element. Load /fishbowl-ui/button.js with a script tag (not a module), then use <fishbowl-button>Save</fishbowl-button>. Put the button text inside the element and listen for click. Set el.busy = true while your work runs and false when it is over; done fires when the last flake is eaten. busy-label and done-label change the words.",
+   "tag": "fishbowl-button",
+   "file": "button/button.js",
+   "demo": "button/",
+   "script": "/fishbowl-ui/button.js",
+   "install": "npx shadcn add finktheartist/fishbowl-ui/button",
+   "size": {
+    "w": 640,
+    "h": 273,
+    "box": [
+     160,
+     0,
+     320,
+     273
+    ],
+    "bg": "color(srgb 0.835294 0.854902 0.847059)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fishbowl-ui/progress",
+   "set": "fishbowl-ui",
+   "name": "progress",
+   "title": "Progress",
+   "kind": "Loading",
+   "description": "Progress as a bowl being filled. The water is the value, and the stream runs while more is coming.",
+   "docs": "Progress is a plain script that registers a custom element. Load /fishbowl-ui/progress.js with a script tag (not a module), then use <fishbowl-progress value=\"0\" max=\"100\" label=\"Uploading\"></fishbowl-progress>. Set el.value as your work goes on (0 to max, which is 100 unless you set it). complete fires when the bowl is full. It draws no text, so show the number yourself.",
+   "tag": "fishbowl-progress",
+   "file": "progress/progress.js",
+   "demo": "progress/",
+   "script": "/fishbowl-ui/progress.js",
+   "install": "npx shadcn add finktheartist/fishbowl-ui/progress",
+   "size": {
+    "w": 640,
+    "h": 338,
+    "box": [
+     200,
+     42,
+     240,
+     206
+    ],
+    "bg": "color(srgb 0.835294 0.854902 0.847059)"
+   },
+   "loop": true
+  },
+  {
+   "id": "fishbowl-ui/delete",
+   "set": "fishbowl-ui",
+   "name": "delete",
+   "title": "Delete",
+   "kind": "Buttons",
+   "description": "Hold to delete. The tank drains while you hold it, and the goldfish turns to look at you. Let go and it fills again.",
+   "docs": "Delete is a plain script that registers a custom element. Load /fishbowl-ui/delete.js with a script tag (not a module), then use <fishbowl-delete label=\"Hold to delete\" label-done=\"Deleted\"></fishbowl-delete>. Listen for confirm, which fires once after a full 2.6 second hold, and do the deleting there. An Undo link appears under it afterwards and fires undo; leave about 60 pixels of room below for it. The label attributes change the words.",
+   "tag": "fishbowl-delete",
+   "file": "delete/delete.js",
+   "demo": "delete/",
+   "script": "/fishbowl-ui/delete.js",
+   "install": "npx shadcn add finktheartist/fishbowl-ui/delete",
+   "size": {
+    "w": 640,
+    "h": 304,
+    "box": [
+     160,
+     0,
+     320,
+     275
+    ],
+    "bg": "color(srgb 0.835294 0.854902 0.847059)"
+   },
+   "loop": true
+  },
   {
    "id": "fellowship-ui/council",
    "set": "fellowship-ui",
