@@ -60,6 +60,22 @@ async function path(p, at, stops, ms = 900, hold = 350) { // press at the first 
 
 // what each control's loop does, after a short beat at rest
 const PLAY = {
+  // Moveset UI: each control does its job as a special move. Each loop ends in the state it began in, once the text bar has gone.
+  'moveset-ui/delete': async (p) => { await click(p, 'moveset-delete #del'); await rest(p); await wait(p, 4000); await click(p, 'moveset-delete #undo'); await rest(p); await wait(p, 4600); await click(p, 'moveset-delete #list button', 2); await rest(p); await wait(p, 400); },
+  'moveset-ui/toggle': async (p) => { await click(p, 'moveset-toggle #tog'); await rest(p); await wait(p, 3600); await click(p, 'moveset-toggle #tog'); await rest(p); await wait(p, 4400); },
+  'moveset-ui/refresh': async (p) => { await click(p, 'moveset-refresh #go'); await rest(p); await wait(p, 8000); },
+  'moveset-ui/publish': async (p) => { await press(p, 'moveset-publish #go', 1900); await rest(p); await wait(p, 3600); await click(p, 'moveset-publish #undo'); await rest(p); await wait(p, 4200); },
+  'moveset-ui/email': async (p) => { for (const i of [1, 4, 0]) { await click(p, 'moveset-email #keys button', i); await wait(p, 1000); } await rest(p); await wait(p, 3600); },
+  'moveset-ui/save': async (p) => { const row = (i) => click(p, 'moveset-save #list button', i); await row(1); await wait(p, 1300); for (let i = 0; i < 3; i++) { await click(p, 'moveset-save #save'); await wait(p, 550); } await wait(p, 900); await row(3); await wait(p, 1500); await click(p, 'moveset-save #save'); await rest(p); await wait(p, 5200); },
+  'moveset-ui/volume': async (p) => { const b = await p.locator('moveset-volume #sl').boundingBox(), at = (f) => [b.x + 33 + f * (b.width - 66), b.y + b.height / 2]; await p.mouse.move(...at(0.3), { steps: 8 }); await p.mouse.down(); await sweep(p, at, 0.3, 0.88, 620); await p.mouse.up(); await wait(p, 2300); await p.mouse.down(); await sweep(p, at, 0.88, 0.3, 900); await p.mouse.up(); await rest(p); await wait(p, 4400); },
+  'moveset-ui/submit': async (p) => { await click(p, 'moveset-submit #go'); await rest(p); await wait(p, 3000); await click(p, 'moveset-submit #list button', 0); await wait(p, 700); await click(p, 'moveset-submit #list button', 1); await wait(p, 1500); await click(p, 'moveset-submit #go'); await rest(p); await wait(p, 5600); },
+  'moveset-ui/expire': async (p) => { await click(p, 'moveset-expire #go'); await rest(p); await wait(p, 3300); await click(p, 'moveset-expire #go'); await rest(p); await wait(p, 4200); },
+  'moveset-ui/password': async (p) => { await click(p, 'moveset-password #go'); await wait(p, 2300); await type(p, 'moveset-password #pw', 'Lamp-47x', 170); await wait(p, 900); await click(p, 'moveset-password #go'); await rest(p); await wait(p, 5000); await call(p, () => { document.querySelector('moveset-password').value = 'moss'; }); await wait(p, 900); },
+  'moveset-ui/sort': async (p) => { await click(p, 'moveset-sort #go'); await rest(p); await wait(p, 2800); await click(p, 'moveset-sort #go'); await rest(p); await wait(p, 5200); },
+  'moveset-ui/transfer': async (p) => { await click(p, 'moveset-transfer #go'); await rest(p); await wait(p, 3800); await click(p, 'moveset-transfer #undo'); await rest(p); await wait(p, 4600); },
+  'moveset-ui/snooze': async (p) => { await click(p, 'moveset-snooze #stops button', 2); await rest(p); await wait(p, 3800); await click(p, 'moveset-snooze #stops button', 0); await rest(p); await wait(p, 5200); },
+  'moveset-ui/dark': async (p) => { await click(p, 'moveset-dark #sw'); await rest(p); await wait(p, 3200); await click(p, 'moveset-dark #sw'); await rest(p); await wait(p, 4600); },
+
   // Fishbowl UI: glass tanks with live fish. Each ends in the state it began in, except the progress bowl, which ends full.
   // The switch works the lights on its own page, which in a card is a whole tile flashing dark, so here it is a plain switch.
   'fishbowl-ui/switch': async (p) => { await call(p, () => document.querySelector('fishbowl-switch').removeAttribute('lights')); await click(p, 'fishbowl-switch button'); await rest(p); await wait(p, 2200); await click(p, 'fishbowl-switch button'); await rest(p); await wait(p, 2200); },

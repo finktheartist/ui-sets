@@ -39,6 +39,7 @@ Live: https://ui-sets.vercel.app (the sets: https://ui-sets.vercel.app/sets/)
 | `repo` | `owner/name` on GitHub, for the GitHub link and the install command. |
 | `status` | `live`, or `soon` for a set that is not deployed yet: the card shows "Coming soon" with only its GitHub link. |
 | `paper` | the set's own background colour, used for its dot and its live demo frame. |
+| `min` | optional: the smallest width, in pixels, the set's controls are drawn for. Where a card is narrower, the live demo is scaled down to fit. |
 | `demos` | the four controls in the set's mosaic and its "Try one here" buttons. `path` is the control's demo page in the set (it is loaded with `?embed=1`), and `height` is the frame's height in pixels, or `[wide, narrow]` if the control is laid out differently on a phone. The first demo is the one in the install command. |
 
 A set needs a demo page per control that accepts `?embed=1` and hides its heading, and a `registry.json` listing its controls. The four sets here all do.

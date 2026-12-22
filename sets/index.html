@@ -113,6 +113,9 @@ Promise.all([fetch('../sets.json').then((r) => r.json()), fetch('../library/comp
         if (!view.style.minHeight) view.style.minHeight = `${view.offsetHeight}px`; // keep the card the same height while it is live
         view.innerHTML = `<div class="live"><iframe src="${esc(base(s) + d.path)}?embed=1" height="${tall(d)}" title="${esc(s.name)}: ${esc(d.name)}, live"></iframe><button class="icon back" type="button" aria-label="Back to all four" title="Back to all four">${BACK}</button></div>`;
         view.querySelector('.back').onclick = () => show(null);
+        // a control with a smallest width is drawn at that width and scaled down where the card is narrower
+        const f = view.querySelector('iframe'), room = f.parentElement.clientWidth;
+        if (s.min && room < s.min) f.style.cssText = `width:${s.min}px;justify-self:start;transform-origin:0 50%;transform:scale(${room / s.min})`;
         status.textContent = `${d.name} is live.`;
       } else { view.innerHTML = mosaic; view.style.minHeight = ''; watch(); status.textContent = 'All four shown.'; }
     };

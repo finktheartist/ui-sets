@@ -1,6 +1,15 @@
 {
  "sets": [
   {
+   "id": "moveset-ui",
+   "name": "Moveset UI",
+   "url": "https://moveset-ui.vercel.app",
+   "repo": "finktheartist/moveset-ui",
+   "paper": "#ffffff",
+   "made": "Pixel art drawn in code, with generated chip sound",
+   "tagline": "Delete fires a beam at the row, a disabled Submit is a ghost that haunts the box you missed, and the password field hardens from paper to steel. Fourteen ordinary controls that do their job as a special move, with a text bar that says what happened."
+  },
+  {
    "id": "fishbowl-ui",
    "name": "Fishbowl UI",
    "url": "https://fishbowl-ui.vercel.app",
@@ -119,6 +128,370 @@
   }
  ],
  "components": [
+  {
+   "id": "moveset-ui/delete",
+   "set": "moveset-ui",
+   "name": "delete",
+   "title": "Delete",
+   "kind": "Buttons",
+   "description": "A delete button with a list. It pulls in light, fires a beam at the row you picked, and the row comes apart into its own pixels.",
+   "docs": "Delete is a plain script that registers a custom element. Load /moveset-ui/delete.js with a script tag (not a module), then use <moveset-delete items=\"final.psd|84 MB; final-v2.psd|91 MB; use-this-one.psd|97 MB\"></moveset-delete>. Listen for \"delete\" (detail.value is the row) and do the real delete after the undo time has passed, or on \"undo\" put it back. Set el.items to your own rows.",
+   "tag": "moveset-delete",
+   "file": "delete/delete.js",
+   "demo": "delete/",
+   "script": "/moveset-ui/delete.js",
+   "install": "npx shadcn add finktheartist/moveset-ui/delete",
+   "size": {
+    "w": 640,
+    "h": 648,
+    "box": [
+     0,
+     0,
+     640,
+     648
+    ],
+    "bg": "rgb(255, 255, 255)"
+   },
+   "loop": true
+  },
+  {
+   "id": "moveset-ui/toggle",
+   "set": "moveset-ui",
+   "name": "toggle",
+   "title": "Toggle",
+   "kind": "Selection",
+   "description": "An on/off switch. Three bolts knock the knob across, and the current runs on into a battery.",
+   "docs": "Toggle is a plain script that registers a custom element. Load /moveset-ui/toggle.js with a script tag (not a module), then use <moveset-toggle name=\"fast\" label=\"Fast charge\"></moveset-toggle>. Read el.checked and listen for change. With a name it is sent in a form like a checkbox. on-note and off-note are the words under the battery.",
+   "tag": "moveset-toggle",
+   "file": "toggle/toggle.js",
+   "demo": "toggle/",
+   "script": "/moveset-ui/toggle.js",
+   "install": "npx shadcn add finktheartist/moveset-ui/toggle",
+   "size": {
+    "w": 640,
+    "h": 648,
+    "box": [
+     0,
+     0,
+     640,
+     648
+    ],
+    "bg": "rgb(255, 255, 255)"
+   },
+   "loop": true
+  },
+  {
+   "id": "moveset-ui/refresh",
+   "set": "moveset-ui",
+   "name": "refresh",
+   "title": "Refresh",
+   "kind": "Buttons",
+   "description": "A refresh button and the card it reloads. The card leaps away and leaves a rag doll of itself, which is sewn shut as the data comes in.",
+   "docs": "Refresh is a plain script that registers a custom element. Load /moveset-ui/refresh.js with a script tag (not a module), then use <moveset-refresh heading=\"Mina Park\" photos=\"3\"></moveset-refresh>. Listen for \"refresh\", call event.preventDefault() to hold the decoy, load your data, then call el.done({ heading, line }). Without preventDefault it plays through on its own.",
+   "tag": "moveset-refresh",
+   "file": "refresh/refresh.js",
+   "demo": "refresh/",
+   "script": "/moveset-ui/refresh.js",
+   "install": "npx shadcn add finktheartist/moveset-ui/refresh",
+   "size": {
+    "w": 640,
+    "h": 648,
+    "box": [
+     0,
+     0,
+     640,
+     648
+    ],
+    "bg": "rgb(255, 255, 255)"
+   },
+   "loop": true
+  },
+  {
+   "id": "moveset-ui/publish",
+   "set": "moveset-ui",
+   "name": "publish",
+   "title": "Publish",
+   "kind": "Buttons",
+   "description": "A hold-to-confirm button. It takes in light for as long as you hold, then throws it at the post, which turns from grey to colour and grows flowers.",
+   "docs": "Publish is a plain script that registers a custom element. Load /moveset-ui/publish.js with a script tag (not a module), then use <moveset-publish heading=\"First light\" line=\"2 min read\"></moveset-publish>. Listen for \"publish\" and do the real publishing there. \"undo\" means the person took it back. Set hold-ms for a longer or shorter hold.",
+   "tag": "moveset-publish",
+   "file": "publish/publish.js",
+   "demo": "publish/",
+   "script": "/moveset-ui/publish.js",
+   "install": "npx shadcn add finktheartist/moveset-ui/publish",
+   "size": {
+    "w": 640,
+    "h": 648,
+    "box": [
+     0,
+     0,
+     640,
+     648
+    ],
+    "bg": "rgb(255, 255, 255)"
+   },
+   "loop": true
+  },
+  {
+   "id": "moveset-ui/email",
+   "set": "moveset-ui",
+   "name": "email",
+   "title": "Email field",
+   "kind": "Inputs",
+   "description": "An email field that defends itself. Type a character that cannot be in an address and it flies in, a force field closes round the field, and the character breaks on it.",
+   "docs": "Email field is a plain script that registers a custom element. Load /moveset-ui/email.js with a script tag (not a module), then use <moveset-email name=\"email\" label=\"Email\"></moveset-email>. Read el.value and listen for \"send\", which only fires when the address is complete. In a form it also submits the form; call event.preventDefault() on \"send\" to stop that. Leave out the keys attribute: it is a toy for demos.",
+   "tag": "moveset-email",
+   "file": "email/email.js",
+   "demo": "email/",
+   "script": "/moveset-ui/email.js",
+   "install": "npx shadcn add finktheartist/moveset-ui/email",
+   "size": {
+    "w": 640,
+    "h": 648,
+    "box": [
+     0,
+     0,
+     640,
+     648
+    ],
+    "bg": "rgb(255, 255, 255)"
+   },
+   "loop": true
+  },
+  {
+   "id": "moveset-ui/save",
+   "set": "moveset-ui",
+   "name": "save",
+   "title": "Save",
+   "kind": "Buttons",
+   "description": "A save button that shows what is wrong with it: asleep when disabled, frozen when stuck, sparking when offline, on fire when it failed, dizzy when there are two versions.",
+   "docs": "Save is a plain script that registers a custom element. Load /moveset-ui/save.js with a script tag (not a module), then use <moveset-save></moveset-save>. Listen for \"save\". Set el.trouble to \"disabled\", \"stuck\", \"offline\", \"failed\" or \"conflict\" when that happens, and to \"\" when it is over. On \"retry\" (pressed while failed) call event.preventDefault() and clear the trouble yourself when the save works. Leave out the picker attribute: it is a toy for demos.",
+   "tag": "moveset-save",
+   "file": "save/save.js",
+   "demo": "save/",
+   "script": "/moveset-ui/save.js",
+   "install": "npx shadcn add finktheartist/moveset-ui/save",
+   "size": {
+    "w": 640,
+    "h": 648,
+    "box": [
+     0,
+     0,
+     640,
+     648
+    ],
+    "bg": "rgb(255, 255, 255)"
+   },
+   "loop": true
+  },
+  {
+   "id": "moveset-ui/volume",
+   "set": "moveset-ui",
+   "name": "volume",
+   "title": "Volume",
+   "kind": "Inputs",
+   "description": "A slider full of sea. Push it and a wave rises behind the knob, taller the faster you go; let go and it breaks.",
+   "docs": "Volume is a plain script that registers a custom element. Load /moveset-ui/volume.js with a script tag (not a module), then use <moveset-volume name=\"volume\" value=\"30\"></moveset-volume>. Read el.value (0 to 100) and listen for input while it moves or change when it is let go. It works in a form with a name.",
+   "tag": "moveset-volume",
+   "file": "volume/volume.js",
+   "demo": "volume/",
+   "script": "/moveset-ui/volume.js",
+   "install": "npx shadcn add finktheartist/moveset-ui/volume",
+   "size": {
+    "w": 640,
+    "h": 648,
+    "box": [
+     0,
+     0,
+     640,
+     648
+    ],
+    "bg": "rgb(255, 255, 255)"
+   },
+   "loop": true
+  },
+  {
+   "id": "moveset-ui/submit",
+   "set": "moveset-ui",
+   "name": "submit",
+   "title": "Submit",
+   "kind": "Buttons",
+   "description": "A disabled submit button that is a ghost. Clicks fall straight through it, and it goes and haunts the box you missed.",
+   "docs": "Submit is a plain script that registers a custom element. Load /moveset-ui/submit.js with a script tag (not a module), then use <moveset-submit items=\"Accept the terms; Confirm my email\"></moveset-submit>. Set items to the boxes that must be ticked and listen for \"send\". In a form it also submits the form; call event.preventDefault() on \"send\" to stop that. Add the wait attribute to keep it a ghost while something else on the page is missing.",
+   "tag": "moveset-submit",
+   "file": "submit/submit.js",
+   "demo": "submit/",
+   "script": "/moveset-ui/submit.js",
+   "install": "npx shadcn add finktheartist/moveset-ui/submit",
+   "size": {
+    "w": 640,
+    "h": 648,
+    "box": [
+     0,
+     0,
+     640,
+     648
+    ],
+    "bg": "rgb(255, 255, 255)"
+   },
+   "loop": true
+  },
+  {
+   "id": "moveset-ui/expire",
+   "set": "moveset-ui",
+   "name": "expire",
+   "title": "Expire",
+   "kind": "Buttons",
+   "description": "A disappearing message. It is poisoned, and loses a bigger piece every turn, so there is time to change your mind but not much.",
+   "docs": "Expire is a plain script that registers a custom element. Load /moveset-ui/expire.js with a script tag (not a module), then use <moveset-expire items=\"The door code is 4417; Bring the good snacks\"></moveset-expire>. Set items to your messages and listen for \"expire\" to remove one for good. \"cure\" means it was saved in time, \"undo\" means it was brought back after. turn-ms sets how long each of the six turns takes.",
+   "tag": "moveset-expire",
+   "file": "expire/expire.js",
+   "demo": "expire/",
+   "script": "/moveset-ui/expire.js",
+   "install": "npx shadcn add finktheartist/moveset-ui/expire",
+   "size": {
+    "w": 640,
+    "h": 648,
+    "box": [
+     0,
+     0,
+     640,
+     648
+    ],
+    "bg": "rgb(255, 255, 255)"
+   },
+   "loop": true
+  },
+  {
+   "id": "moveset-ui/password",
+   "set": "moveset-ui",
+   "name": "password",
+   "title": "Password",
+   "kind": "Inputs",
+   "description": "A password field that hardens as you type, from paper to steel. Test hits it with a boxing glove on a spring.",
+   "docs": "Password is a plain script that registers a custom element. Load /moveset-ui/password.js with a script tag (not a module), then use <moveset-password name=\"password\" label=\"New password\" need=\"3\" required></moveset-password>. Read el.value and el.strength (0 to 4). In a form, need=\"3\" stops the form from submitting until the password is that strong. Check the password again on your server.",
+   "tag": "moveset-password",
+   "file": "password/password.js",
+   "demo": "password/",
+   "script": "/moveset-ui/password.js",
+   "install": "npx shadcn add finktheartist/moveset-ui/password",
+   "size": {
+    "w": 640,
+    "h": 648,
+    "box": [
+     0,
+     0,
+     640,
+     648
+    ],
+    "bg": "rgb(255, 255, 255)"
+   },
+   "loop": true
+  },
+  {
+   "id": "moveset-ui/sort",
+   "set": "moveset-ui",
+   "name": "sort",
+   "title": "Sort",
+   "kind": "Buttons",
+   "description": "A sort button and its list. The rows are lifted into the air together, pass each other, and are set down in order.",
+   "docs": "Sort is a plain script that registers a custom element. Load /moveset-ui/sort.js with a script tag (not a module), then use <moveset-sort items=\"Zine draft|48 MB|2026-12-19; Album art|310 MB|2026-12-21; Moon map|7 MB|2026-12-18\"></moveset-sort>. Set items to your rows and listen for \"change\": detail.by is \"size\", \"name\" or \"date\" and detail.items is the new order.",
+   "tag": "moveset-sort",
+   "file": "sort/sort.js",
+   "demo": "sort/",
+   "script": "/moveset-ui/sort.js",
+   "install": "npx shadcn add finktheartist/moveset-ui/sort",
+   "size": {
+    "w": 640,
+    "h": 648,
+    "box": [
+     0,
+     0,
+     640,
+     648
+    ],
+    "bg": "rgb(255, 255, 255)"
+   },
+   "loop": true
+  },
+  {
+   "id": "moveset-ui/transfer",
+   "set": "moveset-ui",
+   "name": "transfer",
+   "title": "Transfer",
+   "kind": "Buttons",
+   "description": "A money transfer. A seed lands on the account you are paying from, vines wrap round it, and the coins are drunk into a plant that is your savings.",
+   "docs": "Transfer is a plain script that registers a custom element. Load /moveset-ui/transfer.js with a script tag (not a module), then use <moveset-transfer from=\"Checking\" to=\"Savings\" from-balance=\"500\" to-balance=\"200\" amount=\"100\"></moveset-transfer>. Set from, to, from-balance, to-balance and amount, and listen for \"transfer\". Move the real money there, and move it back on \"undo\".",
+   "tag": "moveset-transfer",
+   "file": "transfer/transfer.js",
+   "demo": "transfer/",
+   "script": "/moveset-ui/transfer.js",
+   "install": "npx shadcn add finktheartist/moveset-ui/transfer",
+   "size": {
+    "w": 640,
+    "h": 648,
+    "box": [
+     0,
+     0,
+     640,
+     648
+    ],
+    "bg": "rgb(255, 255, 255)"
+   },
+   "loop": true
+  },
+  {
+   "id": "moveset-ui/snooze",
+   "set": "moveset-ui",
+   "name": "snooze",
+   "title": "Snooze",
+   "kind": "Selection",
+   "description": "A snooze control on a timeline. Pick a time and the mail digs into the day, tunnels along, and bursts out at the hour you chose.",
+   "docs": "Snooze is a plain script that registers a custom element. Load /moveset-ui/snooze.js with a script tag (not a module), then use <moveset-snooze from=\"Mina\" line=\"Lunch?\"></moveset-snooze>. Listen for \"snooze\": detail.to is \"1 hour\", \"3 hours\", \"tomorrow\" or \"now\", and detail.at is the Date to bring the mail back.",
+   "tag": "moveset-snooze",
+   "file": "snooze/snooze.js",
+   "demo": "snooze/",
+   "script": "/moveset-ui/snooze.js",
+   "install": "npx shadcn add finktheartist/moveset-ui/snooze",
+   "size": {
+    "w": 640,
+    "h": 648,
+    "box": [
+     0,
+     0,
+     640,
+     648
+    ],
+    "bg": "rgb(255, 255, 255)"
+   },
+   "loop": true
+  },
+  {
+   "id": "moveset-ui/dark",
+   "set": "moveset-ui",
+   "name": "dark",
+   "title": "Dark mode",
+   "kind": "Selection",
+   "description": "A dark mode switch for the whole page. Three claws tear the page open and the dark is behind it. Switch back and daylight breaks out of the switch.",
+   "docs": "Dark mode is a plain script that registers a custom element. Load /moveset-ui/dark.js with a script tag (not a module), then use <moveset-dark></moveset-dark>. It sets data-theme=\"dark\" or \"light\" on <html>, so write the dark colours under :root[data-theme=dark]. If my CSS uses a class instead, add page-class=\"dark\". Put the page's background on <html> or <body>, not on a wrapper, because the tears are drawn behind the content.",
+   "tag": "moveset-dark",
+   "file": "dark/dark.js",
+   "demo": "dark/",
+   "script": "/moveset-ui/dark.js",
+   "install": "npx shadcn add finktheartist/moveset-ui/dark",
+   "size": {
+    "w": 640,
+    "h": 648,
+    "box": [
+     0,
+     0,
+     640,
+     648
+    ],
+    "bg": "rgb(255, 255, 255)"
+   },
+   "loop": true
+  },
   {
    "id": "fishbowl-ui/switch",
    "set": "fishbowl-ui",
