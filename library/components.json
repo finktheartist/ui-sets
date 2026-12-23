@@ -1,6 +1,15 @@
 {
  "sets": [
   {
+   "id": "loud-ui",
+   "name": "Loud UI",
+   "url": "https://loud-ui.vercel.app",
+   "repo": "finktheartist/loud-ui",
+   "paper": "#fef9f5",
+   "made": "Painted lettering traced stroke by stroke and moved by code, with recorded sound",
+   "tagline": "Twenty-four ordinary controls where the manga sound effect is the moving part. ドン! lands on the button and dents it, the dash in ドーン!! is the slider's fill, and the checkbox is ticked by the letter レ. One volume dial turns them all up or down."
+  },
+  {
    "id": "moveset-ui",
    "name": "Moveset UI",
    "url": "https://moveset-ui.vercel.app",
@@ -128,6 +137,630 @@
   }
  ],
  "components": [
+  {
+   "id": "loud-ui/slider",
+   "set": "loud-ui",
+   "name": "slider",
+   "title": "Slider",
+   "kind": "Inputs",
+   "description": "A slider whose track spells a word as you drag. The long dash is the filled part, and the last letters slam in at full.",
+   "docs": "Slider is a plain script that registers a custom element. Load /loud-ui/slider.js with a script tag (not a module), then use <loud-slider label=\"Volume\" value=\"40\"></loud-slider>. Read el.value and listen for input or change, as with a range input.",
+   "tag": "loud-slider",
+   "file": "slider/slider.js",
+   "demo": "slider/",
+   "script": "/loud-ui/slider.js",
+   "install": "npx shadcn add finktheartist/loud-ui/slider",
+   "size": {
+    "w": 640,
+    "h": 560,
+    "box": [
+     0,
+     0,
+     640,
+     550
+    ],
+    "bg": "rgb(254, 249, 245)"
+   },
+   "loop": true
+  },
+  {
+   "id": "loud-ui/button",
+   "set": "loud-ui",
+   "name": "button",
+   "title": "Button",
+   "kind": "Buttons",
+   "description": "A button a word is dropped on. Three letters land and dent it, then it springs back and throws them off. Hold it first for a bigger one.",
+   "docs": "Button is a plain script that registers a custom element. Load /loud-ui/button.js with a script tag (not a module), then use <loud-button>Confirm</loud-button>. Listen for click. In a form, add type=\"submit\" and it submits the form.",
+   "tag": "loud-button",
+   "file": "button/button.js",
+   "demo": "button/",
+   "script": "/loud-ui/button.js",
+   "install": "npx shadcn add finktheartist/loud-ui/button",
+   "size": {
+    "w": 640,
+    "h": 560,
+    "box": [
+     30,
+     30,
+     580,
+     499
+    ],
+    "bg": "rgb(254, 249, 245)"
+   },
+   "loop": true
+  },
+  {
+   "id": "loud-ui/toggle",
+   "set": "loud-ui",
+   "name": "toggle",
+   "title": "Toggle",
+   "kind": "Selection",
+   "description": "An on/off switch. The word for a click stamps down where the knob is, squeezes it to the other end, and stays there as the \"on\" fill.",
+   "docs": "Toggle is a plain script that registers a custom element. Load /loud-ui/toggle.js with a script tag (not a module), then use <loud-toggle label=\"Notifications\"></loud-toggle>. Read el.checked and listen for change. With a name it is sent in a form like a checkbox.",
+   "tag": "loud-toggle",
+   "file": "toggle/toggle.js",
+   "demo": "toggle/",
+   "script": "/loud-ui/toggle.js",
+   "install": "npx shadcn add finktheartist/loud-ui/toggle",
+   "size": {
+    "w": 640,
+    "h": 560,
+    "box": [
+     90,
+     81,
+     460,
+     396
+    ],
+    "bg": "rgb(254, 249, 245)"
+   },
+   "loop": true
+  },
+  {
+   "id": "loud-ui/checkbox",
+   "set": "loud-ui",
+   "name": "checkbox",
+   "title": "Checkbox",
+   "kind": "Selection",
+   "description": "A checkbox whose tick is the letter レ. It drops in and dents the box.",
+   "docs": "Checkbox is a plain script that registers a custom element. Load /loud-ui/checkbox.js with a script tag (not a module), then use <loud-checkbox>Remember me</loud-checkbox>. Read el.checked and listen for change. With a name it is sent in a form like a checkbox.",
+   "tag": "loud-checkbox",
+   "file": "checkbox/checkbox.js",
+   "demo": "checkbox/",
+   "script": "/loud-ui/checkbox.js",
+   "install": "npx shadcn add finktheartist/loud-ui/checkbox",
+   "size": {
+    "w": 640,
+    "h": 560,
+    "box": [
+     90,
+     81,
+     460,
+     396
+    ],
+    "bg": "rgb(254, 249, 245)"
+   },
+   "loop": true
+  },
+  {
+   "id": "loud-ui/input",
+   "set": "loud-ui",
+   "name": "input",
+   "title": "Text field",
+   "kind": "Inputs",
+   "description": "A one-line text field. A letter hops off the caret for each key, higher the faster you type, and Enter slams down and shoots your line away.",
+   "docs": "Text field is a plain script that registers a custom element. Load /loud-ui/input.js with a script tag (not a module), then use <loud-input label=\"Message\" placeholder=\"Type something, press Enter\"></loud-input>. Listen for \"submit\"; e.detail.value is the line. The field clears itself. Inside a form, Enter also submits the form.",
+   "tag": "loud-input",
+   "file": "input/input.js",
+   "demo": "input/",
+   "script": "/loud-ui/input.js",
+   "install": "npx shadcn add finktheartist/loud-ui/input",
+   "size": {
+    "w": 640,
+    "h": 560,
+    "box": [
+     90,
+     81,
+     460,
+     396
+    ],
+    "bg": "rgb(254, 249, 245)"
+   },
+   "loop": true
+  },
+  {
+   "id": "loud-ui/progress",
+   "set": "loud-ui",
+   "name": "progress",
+   "title": "Progress",
+   "kind": "Loading",
+   "description": "A progress bar with a rumble. Letters break out of it as the fill reaches them, each bigger than the last, and at 100 they are all knocked off.",
+   "docs": "Progress is a plain script that registers a custom element. Load /loud-ui/progress.js with a script tag (not a module), then use <loud-progress label=\"Downloading\" value=\"0\"></loud-progress>. Set el.value from 0 to 100 as the work goes. \"done\" fires when the ink has run through. Set it to 0 to start again.",
+   "tag": "loud-progress",
+   "file": "progress/progress.js",
+   "demo": "progress/",
+   "script": "/loud-ui/progress.js",
+   "install": "npx shadcn add finktheartist/loud-ui/progress",
+   "size": {
+    "w": 640,
+    "h": 560,
+    "box": [
+     90,
+     81,
+     460,
+     396
+    ],
+    "bg": "rgb(254, 249, 245)"
+   },
+   "loop": true
+  },
+  {
+   "id": "loud-ui/inbox",
+   "set": "loud-ui",
+   "name": "inbox",
+   "title": "Inbox",
+   "kind": "Feedback",
+   "description": "A short list of messages you can swipe away. Each goes with a flick, and when the last one leaves the word for silence writes itself in the empty space.",
+   "docs": "Inbox is a plain script that registers a custom element. Load /loud-ui/inbox.js with a script tag (not a module), then use <loud-inbox label=\"Inbox\"><p data-from=\"Mina\" data-time=\"9:41\">Dinner moved to 8, still on?</p><p data-from=\"Print shop\" data-time=\"8:15\">Your posters are ready to collect</p><p data-from=\"Theo\" data-time=\"Tue\">Found your umbrella</p></loud-inbox>. Put one <p data-from data-time> per message inside the tag, or set el.items. Listen for \"archive\"; e.detail is the message.",
+   "tag": "loud-inbox",
+   "file": "inbox/inbox.js",
+   "demo": "inbox/",
+   "script": "/loud-ui/inbox.js",
+   "install": "npx shadcn add finktheartist/loud-ui/inbox",
+   "size": {
+    "w": 640,
+    "h": 560,
+    "box": [
+     90,
+     81,
+     460,
+     396
+    ],
+    "bg": "rgb(254, 249, 245)"
+   },
+   "loop": true
+  },
+  {
+   "id": "loud-ui/toast",
+   "set": "loud-ui",
+   "name": "toast",
+   "title": "Toast",
+   "kind": "Feedback",
+   "description": "A short message that pops up. The word bursts out of the top, flies off, and leaves the message to be read.",
+   "docs": "Toast is a plain script that registers a custom element. Load /loud-ui/toast.js with a script tag (not a module), then use <loud-toast></loud-toast>. Call el.show(\"Saved\") when something happens. It hides itself.",
+   "tag": "loud-toast",
+   "file": "toast/toast.js",
+   "demo": "toast/",
+   "script": "/loud-ui/toast.js",
+   "install": "npx shadcn add finktheartist/loud-ui/toast",
+   "size": {
+    "w": 640,
+    "h": 560,
+    "box": [
+     90,
+     81,
+     460,
+     396
+    ],
+    "bg": "rgb(254, 249, 245)"
+   },
+   "loop": true
+  },
+  {
+   "id": "loud-ui/orb",
+   "set": "loud-ui",
+   "name": "orb",
+   "title": "Agent orb",
+   "kind": "Status",
+   "description": "A status ball for an AI agent with eight states: idle, listening, thinking, working, talking, needs you, done and error. Each is a word doing something to the ball.",
+   "docs": "Agent orb is a plain script that registers a custom element. Load /loud-ui/orb.js with a script tag (not a module), then use <loud-orb state=\"thinking\"></loud-orb>. Set orb.state as the agent moves on, and orb.level (0 to 1) from the real voice while it listens or talks.",
+   "tag": "loud-orb",
+   "file": "orb/orb.js",
+   "demo": "orb/",
+   "script": "/loud-ui/orb.js",
+   "install": "npx shadcn add finktheartist/loud-ui/orb",
+   "size": {
+    "w": 640,
+    "h": 560,
+    "box": [
+     10,
+     19,
+     620,
+     533
+    ],
+    "bg": "rgb(254, 249, 245)"
+   },
+   "loop": true
+  },
+  {
+   "id": "loud-ui/range",
+   "set": "loud-ui",
+   "name": "range",
+   "title": "Range slider",
+   "kind": "Inputs",
+   "description": "A slider with two ends. The word for something elastic is printed on the rubber between them: pull and it stretches, push and it bunches up.",
+   "docs": "Range slider is a plain script that registers a custom element. Load /loud-ui/range.js with a script tag (not a module), then use <loud-range label=\"Price\" from=\"20\" to=\"80\" prefix=\"$\"></loud-range>. el.value is [from, to]. Listen for input or change.",
+   "tag": "loud-range",
+   "file": "range/range.js",
+   "demo": "range/",
+   "script": "/loud-ui/range.js",
+   "install": "npx shadcn add finktheartist/loud-ui/range",
+   "size": {
+    "w": 640,
+    "h": 560,
+    "box": [
+     90,
+     81,
+     460,
+     396
+    ],
+    "bg": "rgb(254, 249, 245)"
+   },
+   "loop": true
+  },
+  {
+   "id": "loud-ui/approve",
+   "set": "loud-ui",
+   "name": "approve",
+   "title": "Slide to approve",
+   "kind": "Buttons",
+   "description": "A slide-to-confirm control that feels heavy. A scrape is stamped behind the knob at each quarter, and at the end it locks like a gate.",
+   "docs": "Slide to approve is a plain script that registers a custom element. Load /loud-ui/approve.js with a script tag (not a module), then use <loud-approve done=\"Approved\">Slide to approve</loud-approve>. Listen for \"approve\" and do the real thing there. Call el.reset() to undo or use it again.",
+   "tag": "loud-approve",
+   "file": "approve/approve.js",
+   "demo": "approve/",
+   "script": "/loud-ui/approve.js",
+   "install": "npx shadcn add finktheartist/loud-ui/approve",
+   "size": {
+    "w": 640,
+    "h": 560,
+    "box": [
+     20,
+     31,
+     600,
+     516
+    ],
+    "bg": "rgb(254, 249, 245)"
+   },
+   "loop": true
+  },
+  {
+   "id": "loud-ui/tabs",
+   "set": "loud-ui",
+   "name": "tabs",
+   "title": "Tabs",
+   "kind": "Navigation",
+   "description": "Tabs with a pill that dashes to the one you pick. It drags a word behind it, stops dead, and the word flies on.",
+   "docs": "Tabs is a plain script that registers a custom element. Load /loud-ui/tabs.js with a script tag (not a module), then use <loud-tabs label=\"View\" tabs=\"Day,Week,Month\"></loud-tabs>. el.value is the index of the tab, from 0. Listen for change and show the matching panel yourself.",
+   "tag": "loud-tabs",
+   "file": "tabs/tabs.js",
+   "demo": "tabs/",
+   "script": "/loud-ui/tabs.js",
+   "install": "npx shadcn add finktheartist/loud-ui/tabs",
+   "size": {
+    "w": 640,
+    "h": 560,
+    "box": [
+     90,
+     81,
+     460,
+     396
+    ],
+    "bg": "rgb(254, 249, 245)"
+   },
+   "loop": true
+  },
+  {
+   "id": "loud-ui/stepper",
+   "set": "loud-ui",
+   "name": "stepper",
+   "title": "Stepper",
+   "kind": "Inputs",
+   "description": "A number with plus and minus. Plus bulges the bar and pops the next number out of the top, minus dents it and squeezes a word out underneath.",
+   "docs": "Stepper is a plain script that registers a custom element. Load /loud-ui/stepper.js with a script tag (not a module), then use <loud-stepper label=\"Guests\" value=\"2\" min=\"0\" max=\"9\"></loud-stepper>. Read el.value and listen for change.",
+   "tag": "loud-stepper",
+   "file": "stepper/stepper.js",
+   "demo": "stepper/",
+   "script": "/loud-ui/stepper.js",
+   "install": "npx shadcn add finktheartist/loud-ui/stepper",
+   "size": {
+    "w": 640,
+    "h": 560,
+    "box": [
+     90,
+     81,
+     460,
+     396
+    ],
+    "bg": "rgb(254, 249, 245)"
+   },
+   "loop": true
+  },
+  {
+   "id": "loud-ui/rating",
+   "set": "loud-ui",
+   "name": "rating",
+   "title": "Star rating",
+   "kind": "Selection",
+   "description": "Five stars. They stamp in one after another and the last one glints. Give all five and the whole bar sparkles.",
+   "docs": "Star rating is a plain script that registers a custom element. Load /loud-ui/rating.js with a script tag (not a module), then use <loud-rating label=\"Rating\"></loud-rating>. el.value is 0 to 5. Listen for change.",
+   "tag": "loud-rating",
+   "file": "rating/rating.js",
+   "demo": "rating/",
+   "script": "/loud-ui/rating.js",
+   "install": "npx shadcn add finktheartist/loud-ui/rating",
+   "size": {
+    "w": 640,
+    "h": 560,
+    "box": [
+     90,
+     81,
+     460,
+     396
+    ],
+    "bg": "rgb(254, 249, 245)"
+   },
+   "loop": true
+  },
+  {
+   "id": "loud-ui/like",
+   "set": "loud-ui",
+   "name": "like",
+   "title": "Like",
+   "kind": "Selection",
+   "description": "A like button with a count. One heartbeat lands a letter on each thump. Take it back and the word wilts behind the bar.",
+   "docs": "Like is a plain script that registers a custom element. Load /loud-ui/like.js with a script tag (not a module), then use <loud-like label=\"Like\" count=\"128\"></loud-like>. Read el.pressed and el.count. The count goes up and down by itself.",
+   "tag": "loud-like",
+   "file": "like/like.js",
+   "demo": "like/",
+   "script": "/loud-ui/like.js",
+   "install": "npx shadcn add finktheartist/loud-ui/like",
+   "size": {
+    "w": 640,
+    "h": 560,
+    "box": [
+     90,
+     81,
+     460,
+     396
+    ],
+    "bg": "rgb(254, 249, 245)"
+   },
+   "loop": true
+  },
+  {
+   "id": "loud-ui/dropdown",
+   "set": "loud-ui",
+   "name": "dropdown",
+   "title": "Dropdown",
+   "kind": "Selection",
+   "description": "A dropdown whose button is a hinged lid. It flips up, the list drops out from under it, and it falls shut when you pick.",
+   "docs": "Dropdown is a plain script that registers a custom element. Load /loud-ui/dropdown.js with a script tag (not a module), then use <loud-dropdown label=\"Sort by\" options=\"Newest,Oldest,Price,Name\"></loud-dropdown>. el.value is the words of the option. Listen for change.",
+   "tag": "loud-dropdown",
+   "file": "dropdown/dropdown.js",
+   "demo": "dropdown/",
+   "script": "/loud-ui/dropdown.js",
+   "install": "npx shadcn add finktheartist/loud-ui/dropdown",
+   "size": {
+    "w": 640,
+    "h": 560,
+    "box": [
+     70,
+     24,
+     500,
+     430
+    ],
+    "bg": "rgb(254, 249, 245)"
+   },
+   "loop": true
+  },
+  {
+   "id": "loud-ui/dial",
+   "set": "loud-ui",
+   "name": "dial",
+   "title": "Volume dial",
+   "kind": "Inputs",
+   "description": "A round knob whose scale is a row of letters from tiny to huge. With \"master\" it sets how loud every Loud control on the page is: words, sound and shaking.",
+   "docs": "Volume dial is a plain script that registers a custom element. Load /loud-ui/dial.js with a script tag (not a module), then use <loud-dial value=\"70\" master></loud-dial>. With the master attribute it sets the volume of every Loud control by itself. Without it, read el.value (0 to 100) and listen for input.",
+   "tag": "loud-dial",
+   "file": "dial/dial.js",
+   "demo": "dial/",
+   "script": "/loud-ui/dial.js",
+   "install": "npx shadcn add finktheartist/loud-ui/dial",
+   "size": {
+    "w": 640,
+    "h": 560,
+    "box": [
+     40,
+     51,
+     560,
+     482
+    ],
+    "bg": "rgb(254, 249, 245)"
+   },
+   "loop": true
+  },
+  {
+   "id": "loud-ui/voice",
+   "set": "loud-ui",
+   "name": "voice",
+   "title": "Voice button",
+   "kind": "Inputs",
+   "description": "A microphone button. It shows how loud you are in words: mumbling, chatting, or shouting with a dash as long as the shout.",
+   "docs": "Voice button is a plain script that registers a custom element. Load /loud-ui/voice.js with a script tag (not a module), then use <loud-voice></loud-voice>. Listen for \"start\" and \"stop\" and do the recording yourself; it only shows loudness. To avoid a second microphone request, set el.level (0 to 1) from your own meter before it starts.",
+   "tag": "loud-voice",
+   "file": "voice/voice.js",
+   "demo": "voice/",
+   "script": "/loud-ui/voice.js",
+   "install": "npx shadcn add finktheartist/loud-ui/voice",
+   "size": {
+    "w": 640,
+    "h": 560,
+    "box": [
+     70,
+     10,
+     500,
+     430
+    ],
+    "bg": "rgb(254, 249, 245)"
+   },
+   "loop": true
+  },
+  {
+   "id": "loud-ui/chat",
+   "set": "loud-ui",
+   "name": "chat",
+   "title": "Chat box",
+   "kind": "Status",
+   "description": "A small chat panel for an agent. Your message is thrown up into the thread and the reply is stamped in one word at a time, streaming if you like.",
+   "docs": "Chat box is a plain script that registers a custom element. Load /loud-ui/chat.js with a script tag (not a module), then use <loud-chat name=\"Agent\" placeholder=\"Message\"><p data-from=\"it\">Morning. What are we building?</p></loud-chat>. Listen for \"send\" (e.detail.value). Set chat.thinking = true, then chat.push(text) for each piece of a stream and chat.end(), or chat.say(text) for a whole reply.",
+   "tag": "loud-chat",
+   "file": "chat/chat.js",
+   "demo": "chat/",
+   "script": "/loud-ui/chat.js",
+   "install": "npx shadcn add finktheartist/loud-ui/chat",
+   "size": {
+    "w": 640,
+    "h": 560,
+    "box": [
+     40,
+     49,
+     560,
+     482
+    ],
+    "bg": "rgb(254, 249, 245)"
+   },
+   "loop": true
+  },
+  {
+   "id": "loud-ui/delete",
+   "set": "loud-ui",
+   "name": "delete",
+   "title": "Delete",
+   "kind": "Buttons",
+   "description": "A row with a delete button that asks first. Everything goes quiet, then the card really breaks along its cracks. Undo runs the fall backwards.",
+   "docs": "Delete is a plain script that registers a custom element. Load /loud-ui/delete.js with a script tag (not a module), then use <loud-delete name=\"Summer photos\" detail=\"248 files\"></loud-delete>. Listen for \"delete\", wait a few seconds before doing the real delete, and cancel that on \"undo\". Remove the element yourself when it is final.",
+   "tag": "loud-delete",
+   "file": "delete/delete.js",
+   "demo": "delete/",
+   "script": "/loud-ui/delete.js",
+   "install": "npx shadcn add finktheartist/loud-ui/delete",
+   "size": {
+    "w": 640,
+    "h": 560,
+    "box": [
+     10,
+     27,
+     620,
+     533
+    ],
+    "bg": "rgb(254, 249, 245)"
+   },
+   "loop": true
+  },
+  {
+   "id": "loud-ui/drop",
+   "set": "loud-ui",
+   "name": "drop",
+   "title": "File drop",
+   "kind": "Inputs",
+   "description": "A place to drop files. A small one lands with a tap, a photo with a thud, and a film sags the tray and shakes the page.",
+   "docs": "File drop is a plain script that registers a custom element. Load /loud-ui/drop.js with a script tag (not a module), then use <loud-drop label=\"Drop a file here\"></loud-drop>. Listen for \"add\" (e.detail.file is the File) and upload it yourself. \"remove\" fires when one is taken out.",
+   "tag": "loud-drop",
+   "file": "drop/drop.js",
+   "demo": "drop/",
+   "script": "/loud-ui/drop.js",
+   "install": "npx shadcn add finktheartist/loud-ui/drop",
+   "size": {
+    "w": 640,
+    "h": 560,
+    "box": [
+     10,
+     27,
+     620,
+     533
+    ],
+    "bg": "rgb(254, 249, 245)"
+   },
+   "loop": true
+  },
+  {
+   "id": "loud-ui/timer",
+   "set": "loud-ui",
+   "name": "timer",
+   "title": "Countdown",
+   "kind": "Status",
+   "description": "A countdown. A rumble climbs out from behind it as time runs down, 3, 2 and 1 slam onto it, and it rings until you stop it.",
+   "docs": "Countdown is a plain script that registers a custom element. Load /loud-ui/timer.js with a script tag (not a module), then use <loud-timer seconds=\"10\"></loud-timer>. Set seconds, call el.start(), listen for \"done\". Also pause(), reset(), add(seconds) and quiet(), which stops the ringing.",
+   "tag": "loud-timer",
+   "file": "timer/timer.js",
+   "demo": "timer/",
+   "script": "/loud-ui/timer.js",
+   "install": "npx shadcn add finktheartist/loud-ui/timer",
+   "size": {
+    "w": 640,
+    "h": 560,
+    "box": [
+     50,
+     68,
+     540,
+     464
+    ],
+    "bg": "rgb(254, 249, 245)"
+   },
+   "loop": true
+  },
+  {
+   "id": "loud-ui/keypad",
+   "set": "loud-ui",
+   "name": "keypad",
+   "title": "PIN keypad",
+   "kind": "Inputs",
+   "description": "A four-digit keypad. Each key knocks off its own letter. Wrong and your dots fall out and bounce down through the keys. Right and it chimes.",
+   "docs": "PIN keypad is a plain script that registers a custom element. Load /loud-ui/keypad.js with a script tag (not a module), then use <loud-keypad></loud-keypad>. Leave the code attribute off, listen for \"code\" (e.detail.value is the four digits), check it on your server, then call el.right() or el.wrong().",
+   "tag": "loud-keypad",
+   "file": "keypad/keypad.js",
+   "demo": "keypad/",
+   "script": "/loud-ui/keypad.js",
+   "install": "npx shadcn add finktheartist/loud-ui/keypad",
+   "size": {
+    "w": 640,
+    "h": 562,
+    "box": [
+     0,
+     11,
+     640,
+     550
+    ],
+    "bg": "rgb(254, 249, 245)"
+   },
+   "loop": true
+  },
+  {
+   "id": "loud-ui/bell",
+   "set": "loud-ui",
+   "name": "bell",
+   "title": "Notification bell",
+   "kind": "Feedback",
+   "description": "A notification bell. Each new message rings once and its letters land on the bell and stay, so ten messages is a heap. Press it and the heap goes flying.",
+   "docs": "Notification bell is a plain script that registers a custom element. Load /loud-ui/bell.js with a script tag (not a module), then use <loud-bell count=\"0\"></loud-bell>. Call el.ring() for each new message, or set el.count. Listen for \"open\" and show your list; e.detail.count is how many were waiting.",
+   "tag": "loud-bell",
+   "file": "bell/bell.js",
+   "demo": "bell/",
+   "script": "/loud-ui/bell.js",
+   "install": "npx shadcn add finktheartist/loud-ui/bell",
+   "size": {
+    "w": 640,
+    "h": 560,
+    "box": [
+     20,
+     32,
+     600,
+     516
+    ],
+    "bg": "rgb(254, 249, 245)"
+   },
+   "loop": true
+  },
   {
    "id": "moveset-ui/delete",
    "set": "moveset-ui",

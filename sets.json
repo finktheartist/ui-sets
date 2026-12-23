@@ -1,6 +1,24 @@
 {
   "sets": [
     {
+      "id": "loud-ui",
+      "name": "Loud UI",
+      "tagline": "Twenty-four ordinary controls where the manga sound effect is the moving part. ドン! lands on the button and dents it, the dash in ドーン!! is the slider's fill, and the checkbox is ticked by the letter レ. One volume dial turns them all up or down.",
+      "count": 24,
+      "made": "Painted lettering traced stroke by stroke and moved by code, with recorded sound",
+      "url": "https://loud-ui.vercel.app",
+      "repo": "finktheartist/loud-ui",
+      "status": "live",
+      "min": 372,
+      "paper": "#fef9f5",
+      "demos": [
+        { "name": "Slider", "path": "slider/", "height": 520 },
+        { "name": "Button", "path": "button/", "height": 520 },
+        { "name": "Agent orb", "path": "orb/", "height": 520 },
+        { "name": "Delete", "path": "delete/", "height": 520 }
+      ]
+    },
+    {
       "id": "moveset-ui",
       "name": "Moveset UI",
       "tagline": "Delete fires a beam at the row, a disabled Submit is a ghost that haunts the box you missed, and the password field hardens from paper to steel. Fourteen ordinary controls that do their job as a special move, with a text bar that says what happened.",
