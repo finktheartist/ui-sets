@@ -4185,7 +4185,7 @@
    "name": "toggle",
    "title": "Toggle",
    "kind": "Selection",
-   "description": "A switch whose flip is 43 painted frames: the knob smears across, slams into the end, throws up a splash, and the track floods and settles. The frames are inside the file (about 500 KB).",
+   "description": "A switch whose flip is a hand-keyed drawing made in code: the knob smears across, slams into the end, throws up a splash, and the track floods and settles. It takes the page's colors and any size.",
    "docs": "Sakuga Toggle is a plain script that registers a custom element. Load /sakuga-vfx/toggle.js with a script tag (not a module), then use <sakuga-toggle label=\"Notifications\"></sakuga-toggle>. Read el.checked and listen for change. Works in forms with a name.",
    "tag": "sakuga-toggle",
    "file": "toggle/toggle.js",
